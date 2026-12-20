@@ -79,7 +79,7 @@ Luồng dữ liệu đến Dashboard: nguồn giá và thời tiết -> Lambda t
 
 Luồng sự kiện đến email: phân hệ phân tích xác định sự kiện cần thông báo, ghi kết quả và trạng thái xử lý theo mẫu Outbox -> SQS Notification Queue -> Lambda thông báo kiểm tra điều kiện người nhận, trạng thái phiên bản và chống trùng -> Amazon SES. DLQ, cơ chế retry và phục hồi xử lý giúp tăng độ tin cậy và hạn chế gửi trùng.
 
-<!-- TODO: Chèn sơ đồ kiến trúc tổng thể AgriPulse trên AWS (tự vẽ bằng AWS Architecture Icons) tại đây -->
+![Kiến trúc tổng thể AgriPulse trên AWS](/images/architecture/AgriPulse.png "Kiến trúc tổng thể AgriPulse trên AWS")
 
 #### 2.2. Lựa chọn dịch vụ AWS
 
@@ -176,7 +176,7 @@ Tổng tải Lambda dự kiến là 65.750 request và 25.485 GB-s mỗi tháng.
 
 | Thành viên | Phân hệ | Nhiệm vụ chính |
 | --- | --- | --- |
-| Triệu Phúc Hiếu | Data Collection & Storage | Thu thập nguồn, chuẩn hóa, DynamoDB SourceData, Scheduler, Data Contract, giám sát nguồn, triển khai DEV và INT. |
+| Thành viên 1 | Data Collection & Storage | Thu thập nguồn, chuẩn hóa, DynamoDB SourceData, Scheduler, Data Contract, giám sát nguồn, triển khai DEV và INT. |
 | Thành viên 2 | Analytics | Phân tích, Configuration và RegionalInsights, dữ liệu đầu ra, sự kiện, Outbox và tích hợp. |
 | Thành viên 3 | Web & API | HTTP API, Lambda backend, Dashboard, S3 và CloudFront, kiểm tra truy xuất. |
 | Thành viên 4 | Notification | Queue và DLQ, worker, Amazon SES, xử lý gửi lỗi, gửi trùng và tổng hợp dự toán. |
@@ -231,7 +231,7 @@ AWS Budgets cung cấp cảnh báo theo dõi, không phải mức trần tự đ
 ### Tài liệu tham khảo
 
 1. [AgriPulse integration repository](https://github.com/TrieuHieu842/AWS-AgriPulse/tree/integration/agripulse)
-2. [Giacaphe.com - Giá cà phê nội địa](https://giacaphe.com/gia-ca-phe-noi-dia/)
+2. [Chocaphe.vn - Giá cà phê nội địa](https://chocaphe.vn/)
 3. [Open-Meteo Forecast](https://open-meteo.com/en/docs), [Historical Weather](https://open-meteo.com/en/docs/historical-weather-api), [Previous Runs](https://open-meteo.com/en/docs/previous-runs-api)
 4. [WASI - Quy trình quản lý cây trồng tổng hợp ICM cho cà phê vối](https://wasi.org.vn/quy-trinh-quan-ly-cay-trong-tong-hop-icm-cho-ca-phe-voi-giai-doan-kinh-doanh/)
 5. [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)

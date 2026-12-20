@@ -1,5 +1,5 @@
 ---
-title: "Nhật ký công việc"
+title: "Worklog"
 date: 2026-10-01
 weight: 1
 chapter: false

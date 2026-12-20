@@ -14,7 +14,7 @@ Hệ thống được thiết kế theo kiến trúc Serverless hướng sự ki
 
 Workshop này hướng dẫn cách triển khai, tích hợp, kiểm thử và vận hành các thành phần của AgriPulse trên AWS.
 
-<!-- TODO: Thêm ảnh giao diện tổng quan AgriPulse thực tế tại đây -->
+![Giao diện tổng quan AgriPulse Dashboard](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "Giao diện tổng quan AgriPulse Dashboard")
 
 ### 5.1.2. Bài toán cần giải quyết
 
@@ -49,9 +49,9 @@ AgriPulse tổ chức quy trình xử lý thành bốn phân hệ:
 
 | Phân hệ | Chức năng chính |
 | --- | --- |
-| Data Collection | Thu thập, chuẩn hóa và lưu trữ dữ liệu giá cà phê, thời tiết. |
-| Data Analysis | Phân tích biến động giá, điều kiện thời tiết và hướng dẫn canh tác. |
-| Web Application | Cung cấp API và giao diện trực quan hóa thông tin theo khu vực. |
+| Data Collection & Storage | Thu thập, chuẩn hóa và lưu trữ dữ liệu giá cà phê, thời tiết. |
+| Analytics | Phân tích biến động giá, điều kiện thời tiết và hướng dẫn canh tác. |
+| Web & API | Cung cấp API và giao diện trực quan hóa thông tin theo khu vực. |
 | Notification | Xử lý bản tin và cảnh báo theo cấu hình. |
 
 Các phân hệ tương tác thông qua dịch vụ AWS, hướng đến giảm sự phụ thuộc trực tiếp giữa các thành phần, tự động hóa quy trình xử lý và hỗ trợ giám sát hoạt động của hệ thống.

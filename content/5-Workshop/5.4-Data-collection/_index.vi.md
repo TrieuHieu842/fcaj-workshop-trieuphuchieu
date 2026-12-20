@@ -84,7 +84,9 @@ Các kiểm thử được sử dụng để xác thực logic thu thập, chu�
 
 Kết quả mong đợi: Các bài kiểm thử hoàn thành thành công.
 
-<!-- TODO: Thêm ảnh kết quả thực thi Pytest của phân hệ Data Collection (Hình 5.7) tại đây -->
+![Kết quả chạy Pytest phân hệ Data Collection](/images/5-Workshop/5.3-Data-collection/local-pytest-pass.png "Kết quả chạy Pytest phân hệ Data Collection (Hình 5.7a)")
+
+![Kết quả chạy collectors cục bộ](/images/5-Workshop/5.3-Data-collection/local-collectors-run.png "Kết quả chạy collectors cục bộ (Hình 5.7b)")
 
 #### Cấu trúc thư mục
 
@@ -166,7 +168,9 @@ Các tài nguyên chính được tạo từ SAM template:
 
 Kết quả mong đợi: Stack đạt trạng thái CREATE_COMPLETE hoặc UPDATE_COMPLETE.
 
-<!-- TODO: Thêm ảnh các tài nguyên AWS được triển khai thông qua CloudFormation (Hình 5.8) tại đây -->
+![Kết quả triển khai SAM stack TV1](/images/5-Workshop/5.3-Data-collection/sam-deploy-tv1.png "Kết quả triển khai SAM stack TV1 (Hình 5.8a)")
+
+![CloudFormation Outputs của stack TV1](/images/5-Workshop/5.3-Data-collection/tv1-stack-outputs.png "CloudFormation Outputs của stack TV1 (Hình 5.8b)")
 
 ### 5.4.5. Cấu hình Amazon DynamoDB
 
@@ -220,7 +224,9 @@ Ví dụ, bản ghi thời tiết hiện tại của Buôn Ma Thuột được x
 4. Kiểm tra Partition Key, Sort Key và Capacity Mode.
 5. Kiểm tra DynamoDB Streams và Time to Live.
 
-<!-- TODO: Thêm ảnh cấu hình bảng SourceData trên Amazon DynamoDB (Hình 5.9) tại đây -->
+![Cấu hình bảng SourceData trên DynamoDB](/images/5-Workshop/5.3-Data-collection/dynamodb-source-schema.png "Cấu hình bảng SourceData trên DynamoDB (Hình 5.9a)")
+
+![Trạng thái bật DynamoDB Streams trên SourceData](/images/5-Workshop/5.3-Data-collection/source-stream-enabled.png "Trạng thái bật DynamoDB Streams trên SourceData (Hình 5.9b)")
 
 ### 5.4.6. Cấu hình AWS Lambda Data Collector
 
@@ -275,7 +281,9 @@ Các tác vụ khác có thể được kiểm tra bằng những event tương 
 
 Chỉ thực hiện tác vụ Coffee Price khi chức năng thu thập giá tự động được phép kích hoạt.
 
-<!-- TODO: Thêm ảnh kết quả thực thi Data Collector trên AWS Lambda (Hình 5.10) tại đây -->
+![Kết quả kiểm tra script Data Collector](/images/5-Workshop/5.3-Data-collection/check-scripts-output.png "Kết quả kiểm tra script Data Collector (Hình 5.10a)")
+
+![CloudWatch heartbeat logs và metrics](/images/5-Workshop/5.3-Data-collection/cloudwatch-heartbeat.png "CloudWatch heartbeat logs và metrics (Hình 5.10b)")
 
 ### 5.4.7. Tự động hóa thu thập dữ liệu với EventBridge Scheduler
 
@@ -319,7 +327,7 @@ sam deploy `
 3. Chọn nhóm agripulse-int-data.
 4. Kiểm tra trạng thái, biểu thức lịch và Lambda Target của từng tác vụ.
 
-<!-- TODO: Thêm ảnh các lịch thu thập dữ liệu trên Amazon EventBridge Scheduler (Hình 5.11) tại đây -->
+![Các lịch thu thập dữ liệu trên EventBridge Scheduler](/images/5-Workshop/5.3-Data-collection/eventbridge-schedules.png "Các lịch thu thập dữ liệu trên EventBridge Scheduler (Hình 5.11)")
 
 ### 5.4.8. Chất lượng dữ liệu và xử lý lỗi
 

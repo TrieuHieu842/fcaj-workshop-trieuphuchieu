@@ -109,7 +109,7 @@ analytics/
 
 Các module trong thư mục engines/ thực hiện phân tích nghiệp vụ, trong khi services/ quản lý tương tác với DynamoDB, SQS và điều phối quá trình xử lý.
 
-<!-- TODO: Thêm ảnh kết quả kiểm thử mã nguồn Analytics (Hình 5.14) tại đây -->
+![Kết quả kiểm thử mã nguồn Analytics](/images/5-Workshop/5.4-Analytics/tv2-pytest-pass.png "Kết quả kiểm thử mã nguồn Analytics (Hình 5.14)")
 
 ### 5.5.4. Triển khai hạ tầng Analytics
 
@@ -193,7 +193,7 @@ Mở AWS CloudFormation và chọn stack agripulse-int-analytics.
 | Scheduler Tick | agripulse-int-tv2-tick-15m |
 | Scheduler Digest | agripulse-int-tv2-digest-0630 |
 
-<!-- TODO: Thêm ảnh các tài nguyên được triển khai trong Analytics Stack (Hình 5.15) tại đây -->
+![Triển khai Analytics Stack trên INT](/images/5-Workshop/5.4-Analytics/tv2-deploy-int.png "Triển khai Analytics Stack trên INT (Hình 5.15)")
 
 ### 5.5.5. Cấu hình AnalysisEngine và DynamoDB Streams
 
@@ -242,7 +242,7 @@ Các bản ghi HEALTH và SNAPSHOT không được sử dụng để kích hoạ
 
 AnalysisEngine nhóm các sự kiện theo khu vực bị ảnh hưởng, hạn chế việc phân tích nhiều lần cho cùng một khu vực trong một batch.
 
-<!-- TODO: Thêm ảnh hai DynamoDB Streams Trigger của Lambda AnalysisEngine (Hình 5.16) tại đây -->
+![Hai DynamoDB Streams Trigger của Lambda AnalysisEngine](/images/5-Workshop/5.4-Analytics/stream-event-mappings.png "Hai DynamoDB Streams Trigger của Lambda AnalysisEngine (Hình 5.16)")
 
 ### 5.5.6. Lưu trữ dữ liệu và cấu hình nghiệp vụ
 
@@ -297,7 +297,11 @@ python scripts/invoke_rebuild.py `
 
 Quá trình rebuild cần thiết vì Event Source Mapping sử dụng LATEST, không tự động phân tích toàn bộ dữ liệu lịch sử đã tồn tại trước khi được tạo.
 
-<!-- TODO: Thêm ảnh dữ liệu Configuration và RegionalInsights trên Amazon DynamoDB (Hình 5.17) tại đây -->
+![Dữ liệu Configuration đã seed trên INT](/images/5-Workshop/5.4-Analytics/seed-config-int.png "Dữ liệu Configuration đã seed trên INT (Hình 5.17a)")
+
+![Dữ liệu RegionalInsights trên DynamoDB](/images/5-Workshop/5.4-Analytics/regional-insights-items.png "Dữ liệu RegionalInsights trên DynamoDB (Hình 5.17b)")
+
+![Dữ liệu OutboxIndex trong RegionalInsights](/images/5-Workshop/5.4-Analytics/outbox-index-items.png "Dữ liệu OutboxIndex trong RegionalInsights (Hình 5.17c)")
 
 ### 5.5.7. Reliability Gate và khuyến nghị theo quy tắc
 
@@ -349,7 +353,9 @@ Morning Digest được lập lịch theo múi giờ Asia/Ho_Chi_Minh.
 
 Sau khi TV1, TV2, TV3 và TV4 sẵn sàng tích hợp, cập nhật tham số ScheduleState=ENABLED, đồng thời giữ nguyên các tham số kết nối SourceData và NotificationQueue.
 
-<!-- TODO: Thêm ảnh lịch Tick và Morning Digest trên EventBridge Scheduler (Hình 5.19) tại đây -->
+![Các lịch Tick và Morning Digest đã bật](/images/5-Workshop/5.4-Analytics/tv2-schedules-enabled.png "Các lịch Tick và Morning Digest đã bật (Hình 5.19a)")
+
+![Kết quả gọi thủ công tick kiểm thử](/images/5-Workshop/5.4-Analytics/manual-tick-invoke.png "Kết quả gọi thủ công tick kiểm thử (Hình 5.19b)")
 
 ### 5.5.9. Outbox Pattern và sự kiện thông báo
 

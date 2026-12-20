@@ -80,7 +80,7 @@ Backend chỉ truy vấn dữ liệu được cung cấp bởi TV2, không thự
 4. Mở Execution Role.
 5. Kiểm tra các IAM Policies và Resource ARN được cấp quyền.
 
-<!-- TODO: Thêm ảnh IAM Execution Role và quyền truy cập của Lambda Function (Hình 5.37) tại đây -->
+![Cấu hình IAM Policy](/images/5-Workshop/5.2-Prerequisite/iam-policy.png "Cấu hình IAM Policy (Hình 5.37)")
 
 ### 5.8.3. Bảo vệ dữ liệu
 
@@ -125,7 +125,7 @@ HTTP API hiện tại cung cấp dữ liệu đọc công khai và chưa triển
 
 Trong quá trình phát triển và triển khai, người thực hiện sử dụng AWS CLI Profile được cấp quyền. Không lưu AWS Access Key, Secret Access Key hoặc thông tin xác thực trong repository.
 
-<!-- TODO: Thêm ảnh S3 Block Public Access và thiết lập CloudFront OAC (Hình 5.38) tại đây -->
+![Thiết lập CloudFront OAC và S3 bucket policy](/images/5-Workshop/5.5-Web-API/cloudfront-oac-policy.png "Thiết lập CloudFront OAC và S3 bucket policy (Hình 5.38)")
 
 ### 5.8.4. Cô lập môi trường
 
@@ -196,7 +196,7 @@ fields @timestamp, @message
 
 Kết quả truy vấn hỗ trợ xác định thời điểm xảy ra sự cố và các tác vụ liên quan.
 
-<!-- TODO: Thêm ảnh CloudWatch Logs và kết quả truy vấn lỗi (Hình 5.39) tại đây -->
+![Kết quả truy vấn CloudWatch Logs Insights](/images/5-Workshop/5.7-Monitoring/logs-insights-query.png "Kết quả truy vấn CloudWatch Logs Insights (Hình 5.39)")
 
 ### 5.8.6. CloudWatch Metrics và Alarms
 
@@ -265,7 +265,7 @@ TV4 sử dụng thêm CloudWatch Metric Filter để phát hiện các trạng t
 
 Truy cập CloudWatch -> Alarms -> All alarms để kiểm tra trạng thái các Alarm đã được tạo.
 
-<!-- TODO: Thêm ảnh danh sách CloudWatch Alarms của hệ thống (Hình 5.40) tại đây -->
+![Danh sách CloudWatch Alarms của hệ thống](/images/5-Workshop/5.7-Monitoring/cloudwatch-alarms-overview.png "Danh sách CloudWatch Alarms của hệ thống (Hình 5.40)")
 
 ### 5.8.7. Retry và Dead-letter Queue
 
@@ -316,7 +316,7 @@ Cấu hình SNS là tùy chọn. Người quản trị cần xác nhận email s
 
 Chưa có căn cứ từ SAM template để khẳng định toàn bộ các Alarm của TV1 và TV2 đã được kết nối đến SNS chung.
 
-<!-- TODO: Thêm ảnh SNS Topic và cảnh báo vận hành của TV4 (Hình 5.42) tại đây -->
+![SNS Topic và đăng ký cảnh báo vận hành của TV4](/images/5-Workshop/5.6-Notification/sns-alarm-subscription.png "SNS Topic và đăng ký cảnh báo vận hành của TV4 (Hình 5.42)")
 
 ### 5.8.9. Kiểm tra bảo mật và giám sát
 

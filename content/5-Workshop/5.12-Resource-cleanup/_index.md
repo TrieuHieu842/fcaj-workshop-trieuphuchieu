@@ -51,7 +51,7 @@ aws cloudformation describe-stacks --region ap-southeast-1 --query "Stacks[*].[S
 
 Verify the exact stacks belonging to the four AgriPulse subsystems before deleting anything.
 
-<!-- TODO: Add a screenshot of the AgriPulse CloudFormation Stacks before cleanup (Figure 5.62) here -->
+![Active CloudFormation Stacks before cleanup](/images/5-Workshop/5.8-Cleanup/cloudformation-stacks-deleted.png "Active CloudFormation Stacks before cleanup (Figure 5.62)")
 
 ### 5.12.3. Cleanup Order
 
@@ -136,7 +136,7 @@ If you are not using the SAM CLI:
 
 Resources configured with a retention policy such as DeletionPolicy: Retain may still remain after the stack is deleted.
 
-<!-- TODO: Add a screenshot of the CloudFormation Stack deletion process (Figure 5.64) here -->
+![Emptying S3 frontend bucket before stack deletion](/images/5-Workshop/5.8-Cleanup/empty-s3-frontend.png "Emptying S3 frontend bucket before stack deletion (Figure 5.64)")
 
 ### 5.12.5. Check for Remaining Resources
 

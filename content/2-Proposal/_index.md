@@ -79,7 +79,7 @@ Source data to dashboard: price and weather sources -> scheduled collector Lambd
 
 Eligible event to email: Analytics identifies an eligible notification event and records the result and processing state under the outbox design -> SQS Notification Queue -> Notification Lambda checks recipient eligibility, state, version, and duplicates -> Amazon SES. Retry, DLQ, and recovery mechanisms improve reliability and limit duplicate sends.
 
-<!-- TODO: Insert the AgriPulse AWS architecture diagram drawn with official AWS Architecture Icons here -->
+![AgriPulse Overall Architecture on AWS](/images/architecture/AgriPulse.png "AgriPulse Overall Architecture on AWS")
 
 #### 2.2. AWS Service Selection
 
@@ -176,7 +176,7 @@ Total Lambda workload is 65,750 requests and 25,485 GB-s. Using Singapore refere
 
 | Member | Subsystem | Main Responsibilities |
 | --- | --- | --- |
-| Trieu Phuc Hieu | Data Collection & Storage | Acquisition, normalization, DynamoDB SourceData, Scheduler, Data Contract, source monitoring, DEV and INT deployment. |
+| Member 1 | Data Collection & Storage | Acquisition, normalization, DynamoDB SourceData, Scheduler, Data Contract, source monitoring, DEV and INT deployment. |
 | Member 2 | Analytics | Analytics, Configuration and RegionalInsights, outputs, events/outbox, and integration. |
 | Member 3 | Web & API | HTTP API, backend Lambda, Dashboard, S3 and CloudFront, retrieval validation. |
 | Member 4 | Notification | Queue/DLQ, worker, SES, failure and duplicate handling, and cost coordination. |
@@ -231,7 +231,7 @@ AWS Budgets provides monitoring alerts rather than an automatic spending ceiling
 ### References
 
 1. [AgriPulse integration repository](https://github.com/TrieuHieu842/AWS-AgriPulse/tree/integration/agripulse)
-2. [Giacaphe.com - Domestic Coffee Prices](https://giacaphe.com/gia-ca-phe-noi-dia/)
+2. [Chocaphe.vn - Domestic Coffee Prices](https://chocaphe.vn/)
 3. [Open-Meteo Forecast](https://open-meteo.com/en/docs), [Historical Weather](https://open-meteo.com/en/docs/historical-weather-api), [Previous Runs](https://open-meteo.com/en/docs/previous-runs-api)
 4. [WASI - Integrated Crop Management for Robusta Coffee](https://wasi.org.vn/quy-trinh-quan-ly-cay-trong-tong-hop-icm-cho-ca-phe-voi-giai-doan-kinh-doanh/)
 5. [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)

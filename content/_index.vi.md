@@ -9,25 +9,25 @@ chapter: false
 
 ### Thông tin sinh viên
 
-&emsp; **Họ và tên:** `[TODO: Họ và tên của bạn]`
+&emsp; **Họ và tên:** TRIEU PHUC HIEU
 
-&emsp; **Số điện thoại:** `[TODO: Số điện thoại]`
+&emsp; **Số điện thoại:** 0374958842
 
-&emsp; **Email:** `[TODO: Email]`
+&emsp; **Email:** trieuphuchieu9293@gmail.com
 
-&emsp; **Trường:** `[TODO: Tên trường]`
+&emsp; **Trường:** HCMUTE
 
-&emsp; **Ngành:** `[TODO: Chuyên ngành]`
+&emsp; **Ngành:** INFORMATION TECHNOLOGY
 
-&emsp; **Lớp:** `[TODO: Mã lớp FCAJ]`
+&emsp; **Lớp:** FCAJ-2026
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** `[TODO: Từ ngày DD/MM/YYYY đến ngày DD/MM/YYYY (tối thiểu 3 tháng)]`
+&emsp; **Thời gian thực tập:** 01/10/2026 - 30/12/2026
 
-![Ảnh đại diện](/images/avt.jpg)
+![Ảnh đại diện](/images/avt.jpg#avatar)
 
 ### Nội dung báo cáo
 

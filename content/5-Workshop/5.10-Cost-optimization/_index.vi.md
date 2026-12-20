@@ -213,7 +213,9 @@ Nếu ngân sách đã được tạo thông qua AWS SAM, không cần tạo l�
 
 AWS Budgets có chức năng theo dõi và cảnh báo chi phí. Việc thiết lập ngân sách không đồng nghĩa với việc AWS sẽ tự động ngừng cung cấp dịch vụ khi đạt giới hạn chi tiêu.
 
-<!-- TODO: Thêm ảnh cấu hình AWS Budgets và các ngưỡng cảnh báo chi phí của AgriPulse (Hình 5.54) tại đây -->
+![Tổng quan AWS Budgets hiển thị ngân sách Free Tier của tài khoản ($200.00, chi tiêu thực tế $0.00)](/images/5-Workshop/5.7-Monitoring/aws-budget-10usd.png "Tổng quan AWS Budgets tài khoản - ngân sách Free Tier $200.00, chi tiêu thực tế $0.00 (Hình 5.54)")
+
+> Lưu ý: Ảnh này hiển thị ngân sách Free Tier/credit mặc định của tài khoản AWS (`My-200$-budget`, mức `$200.00`, chi tiêu thực tế `$0.00`). Mục tiêu ngân sách lab của dự án được khai báo trong `notification/template.yaml` (bật có điều kiện với `CreateAccountBudget=true`) là `$10/tháng`.
 
 ### 5.10.8. Đánh giá
 

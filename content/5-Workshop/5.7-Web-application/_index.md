@@ -94,7 +94,9 @@ npm run dev
 
 During local development, the frontend can use fixture data to test the UI without connecting to AWS services.
 
-<!-- TODO: Add a screenshot of the Backend test and Frontend build results (Figure 5.29) here -->
+![TV3 backend unit test results](/images/5-Workshop/5.5-Web-API/tv3-backend-tests.png "TV3 backend unit test results (Figure 5.29a)")
+
+![Frontend build and S3 sync output](/images/5-Workshop/5.5-Web-API/frontend-build-sync.png "Frontend build and S3 sync output (Figure 5.29b)")
 
 ### 5.7.3. Deploy Application Infrastructure
 
@@ -164,7 +166,9 @@ Key outputs include:
 | BucketName | S3 bucket storing frontend files |
 | DistributionId | CloudFront Distribution ID |
 
-<!-- TODO: Add a screenshot of the Application Stack and CloudFormation Outputs (Figure 5.30) here -->
+![TV3 SAM deploy output](/images/5-Workshop/5.5-Web-API/tv3-sam-deploy.png "TV3 SAM deploy output (Figure 5.30a)")
+
+![TV3 CloudFormation stack outputs](/images/5-Workshop/5.5-Web-API/tv3-stack-outputs.png "TV3 CloudFormation stack outputs (Figure 5.30b)")
 
 ### 5.7.4. Configure AWS Lambda Backend
 
@@ -263,7 +267,7 @@ Invoke-RestMethod -Uri "$ApiUrl/regions/dl-bmt/weather"
 
 API responses include Cache-Control: no-store to prevent clients from reusing stale analytical data.
 
-<!-- TODO: Add a screenshot of API Gateway Routes and API test results (Figure 5.32) here -->
+![API curl test response](/images/5-Workshop/5.5-Web-API/api-curl-test.png "API curl test response (Figure 5.32)")
 
 ### 5.7.6. Integrate DynamoDB and Data Freshness
 
@@ -357,7 +361,7 @@ aws s3 sync .\dist "s3://$BucketName" `
 
 Do not apply any public ACL when uploading files.
 
-<!-- TODO: Add a screenshot of the frontend files in the S3 Bucket (Figure 5.33) here -->
+![Frontend local fixture verification](/images/5-Workshop/5.5-Web-API/frontend-local-fixture.png "Frontend local fixture verification (Figure 5.33)")
 
 ### 5.7.8. Configure Amazon CloudFront
 
@@ -394,13 +398,15 @@ aws cloudfront create-invalidation `
 
 Once the Distribution finishes deploying, open the website using WebUrl from CloudFormation Outputs.
 
-<!-- TODO: Add a screenshot of the CloudFront Distribution and Origin Access Control (Figure 5.35) here -->
+![CloudFront Origin Access Control and S3 bucket policy](/images/5-Workshop/5.5-Web-API/cloudfront-oac-policy.png "CloudFront Origin Access Control and S3 bucket policy (Figure 5.35)")
 
 ### 5.7.9. Dashboard Implementation
 
 The AgriPulse Dashboard gives Robusta coffee farmers key regional information, accessed via WebUrl on Amazon CloudFront.
 
-<!-- TODO: Add a screenshot of the AgriPulse Dashboard on CloudFront here -->
+![AgriPulse Dashboard on CloudFront - Overview](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "AgriPulse Dashboard on CloudFront - Overview")
+
+![AgriPulse Dashboard on CloudFront - Details](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-2.png "AgriPulse Dashboard on CloudFront - Details")
 
 UI features:
 

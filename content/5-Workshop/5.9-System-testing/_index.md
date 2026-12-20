@@ -61,7 +61,7 @@ foreach ($stack in $stacks) {
 
 Expected result: All stacks exist and show a stable status such as CREATE_COMPLETE or UPDATE_COMPLETE.
 
-<!-- TODO: Add a screenshot of the four CloudFormation Stacks in INT (Figure 5.43) here -->
+![Active CloudFormation Stacks in INT and DEV](/images/5-Workshop/5.8-Cleanup/cloudformation-stacks-deleted.png "Active CloudFormation Stacks in INT and DEV (Figure 5.43)")
 
 ### 5.9.3. End-to-End Data Processing Test
 
@@ -97,7 +97,7 @@ Validation criteria:
 * Fields follow the SourceData Contract.
 * No fixture data is mixed into the INT environment.
 
-<!-- TODO: Add a screenshot of weather data stored in SourceData (Figure 5.45) here -->
+![SourceData items in DynamoDB](/images/5-Workshop/5.3-Data-collection/dynamodb-source-items.png "SourceData items in DynamoDB (Figure 5.45)")
 
 #### Step 2. Verify TV2 Event Processing
 
@@ -150,7 +150,9 @@ Verify the following fields:
 | verification | Forecast verification metrics |
 | advice | Rule-based recommendations |
 
-<!-- TODO: Add a screenshot of the BRIEFING#LATEST record created by AnalysisEngine (Figure 5.46) here -->
+![BRIEFING#LATEST records in RegionalInsights](/images/5-Workshop/5.4-Analytics/regional-insights-items.png "BRIEFING#LATEST records in RegionalInsights (Figure 5.46a)")
+
+![Briefing JSON structure](/images/5-Workshop/5.4-Analytics/briefing-json-structure.png "Briefing JSON structure (Figure 5.46b)")
 
 #### Step 4. Verify the Backend API
 
@@ -177,7 +179,7 @@ Compare the API response with the BRIEFING#LATEST record in RegionalInsights.
 
 Because the backend normalizes field names and applies query-time freshness checks, compare business values and analysis versions rather than expecting two identical JSON structures.
 
-<!-- TODO: Add a screenshot of the Backend API JSON response (Figure 5.47) here -->
+![Backend API JSON response](/images/5-Workshop/5.5-Web-API/api-curl-test.png "Backend API JSON response (Figure 5.47)")
 
 #### Step 5. Verify the Dashboard
 
@@ -195,7 +197,7 @@ Select Buon Ma Thuot and check the displayed sections:
 * Forecast verification metrics.
 * Care recommendations.
 
-<!-- TODO: Add a screenshot of the Dashboard showing Backend API results (Figure 5.48) here -->
+![Dashboard displaying Backend API results](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-3.png "Dashboard displaying Backend API results (Figure 5.48)")
 
 ### 5.9.4. End-to-End Notification Test
 
@@ -255,7 +257,7 @@ Notification delivery is verified at three levels:
 
 In dry-run mode, only event intake and processing logic are verified. Never treat dry-run results as proof of live email delivery.
 
-<!-- TODO: Add a screenshot of the Delivery Record and delivered email (Figure 5.50) here -->
+![Delivery records with SENT status and sesMessageId in Notifications table](/images/5-Workshop/5.6-Notification/smoke-dedup-sent.png "Delivery records with SENT status and sesMessageId (Figure 5.50)")
 
 ### 5.9.5. Functional Test Cases
 

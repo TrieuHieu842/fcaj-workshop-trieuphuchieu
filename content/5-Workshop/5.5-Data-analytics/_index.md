@@ -109,7 +109,7 @@ analytics/
 
 The modules under engines/ handle business analysis, while services/ manage DynamoDB, SQS interactions, and workflow coordination.
 
-<!-- TODO: Add a screenshot of the Analytics unit test results (Figure 5.14) here -->
+![Analytics unit test results](/images/5-Workshop/5.4-Analytics/tv2-pytest-pass.png "Analytics unit test results (Figure 5.14)")
 
 ### 5.5.4. Deploy Analytics Infrastructure
 
@@ -193,7 +193,7 @@ Open AWS CloudFormation and select the agripulse-int-analytics stack.
 | Scheduler Tick | agripulse-int-tv2-tick-15m |
 | Scheduler Digest | agripulse-int-tv2-digest-0630 |
 
-<!-- TODO: Add a screenshot of the deployed Analytics Stack resources (Figure 5.15) here -->
+![Analytics Stack INT deployment](/images/5-Workshop/5.4-Analytics/tv2-deploy-int.png "Analytics Stack INT deployment (Figure 5.15)")
 
 ### 5.5.5. Configure AnalysisEngine and DynamoDB Streams
 
@@ -242,7 +242,7 @@ HEALTH and SNAPSHOT records do not directly trigger the analysis pipeline.
 
 AnalysisEngine groups incoming events by affected region so the same region is not analyzed multiple times within a single batch.
 
-<!-- TODO: Add a screenshot of the two DynamoDB Streams triggers on AnalysisEngine (Figure 5.16) here -->
+![DynamoDB Streams triggers on AnalysisEngine](/images/5-Workshop/5.4-Analytics/stream-event-mappings.png "DynamoDB Streams triggers on AnalysisEngine (Figure 5.16)")
 
 ### 5.5.6. Data Storage and Business Configuration
 
@@ -297,7 +297,11 @@ python scripts/invoke_rebuild.py `
 
 Running a rebuild is necessary because the Event Source Mapping starts at LATEST and does not automatically process historical records that existed before it was created.
 
-<!-- TODO: Add a screenshot of Configuration and RegionalInsights items in DynamoDB (Figure 5.17) here -->
+![Seeded Configuration items in INT](/images/5-Workshop/5.4-Analytics/seed-config-int.png "Seeded Configuration items in INT (Figure 5.17a)")
+
+![RegionalInsights items in DynamoDB](/images/5-Workshop/5.4-Analytics/regional-insights-items.png "RegionalInsights items in DynamoDB (Figure 5.17b)")
+
+![OutboxIndex items in RegionalInsights](/images/5-Workshop/5.4-Analytics/outbox-index-items.png "OutboxIndex items in RegionalInsights (Figure 5.17c)")
 
 ### 5.5.7. Reliability Gate and Rule-based Recommendation
 
@@ -349,7 +353,9 @@ Morning Digest is scheduled in the Asia/Ho_Chi_Minh timezone.
 
 Once TV1, TV2, TV3, and TV4 are ready for integration, update ScheduleState=ENABLED while keeping the SourceData and NotificationQueue parameters unchanged.
 
-<!-- TODO: Add a screenshot of the Tick and Morning Digest schedules in EventBridge Scheduler (Figure 5.19) here -->
+![Tick and Morning Digest schedules enabled](/images/5-Workshop/5.4-Analytics/tv2-schedules-enabled.png "Tick and Morning Digest schedules enabled (Figure 5.19a)")
+
+![Manual tick invoke verification](/images/5-Workshop/5.4-Analytics/manual-tick-invoke.png "Manual tick invoke verification (Figure 5.19b)")
 
 ### 5.5.9. Outbox Pattern and Notification Events
 

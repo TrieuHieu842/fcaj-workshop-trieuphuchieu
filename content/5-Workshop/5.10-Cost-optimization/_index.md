@@ -213,7 +213,9 @@ If the budget is already created through AWS SAM, do not create a duplicate budg
 
 AWS Budgets only tracks spending and sends alerts. Setting a budget does not automatically stop AWS services when the limit is reached.
 
-<!-- TODO: Add a screenshot of AWS Budgets and cost alert thresholds for AgriPulse (Figure 5.54) here -->
+![AWS Budgets overview showing account Free Tier budget ($200.00, $0.00 actual spend)](/images/5-Workshop/5.7-Monitoring/aws-budget-10usd.png "AWS Budgets account overview - Free Tier $200.00 budget at $0.00 actual spend (Figure 5.54)")
+
+> Note: This screenshot shows the AWS account's default `$200.00` Free Tier/credit budget (`My-200$-budget`, `$0.00` actual spend). The project-level lab budget target configured in `notification/template.yaml` (conditional on `CreateAccountBudget=true`) is `$10/month`.
 
 ### 5.10.8. Summary
 

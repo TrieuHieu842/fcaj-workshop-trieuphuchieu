@@ -80,7 +80,7 @@ The backend only queries data produced by TV2 and never modifies analysis result
 4. Open the Execution Role.
 5. Review the attached IAM Policies and permitted Resource ARNs.
 
-<!-- TODO: Add a screenshot of the Lambda Execution Role and permissions (Figure 5.37) here -->
+![IAM Policy configuration](/images/5-Workshop/5.2-Prerequisite/iam-policy.png "IAM Policy configuration (Figure 5.37)")
 
 ### 5.8.3. Data Protection
 
@@ -125,7 +125,7 @@ The current HTTP API serves public read data and does not yet use an API Authori
 
 During development and deployment, engineers use an authorized AWS CLI Profile. No AWS Access Keys, Secret Access Keys, or credentials are stored in the repository.
 
-<!-- TODO: Add a screenshot of S3 Block Public Access and CloudFront OAC settings (Figure 5.38) here -->
+![CloudFront OAC and private S3 bucket policy](/images/5-Workshop/5.5-Web-API/cloudfront-oac-policy.png "CloudFront OAC and private S3 bucket policy (Figure 5.38)")
 
 ### 5.8.4. Environment Isolation
 
@@ -196,7 +196,7 @@ fields @timestamp, @message
 
 This helps pinpoint when an issue occurred and which task was affected.
 
-<!-- TODO: Add a screenshot of CloudWatch Logs and query results (Figure 5.39) here -->
+![CloudWatch Logs Insights query results](/images/5-Workshop/5.7-Monitoring/logs-insights-query.png "CloudWatch Logs Insights query results (Figure 5.39)")
 
 ### 5.8.6. CloudWatch Metrics and Alarms
 
@@ -265,7 +265,7 @@ TV4 also uses a CloudWatch Metric Filter to catch FAILED and UNKNOWN delivery st
 
 Open CloudWatch -> Alarms -> All alarms to check the status of all configured alarms.
 
-<!-- TODO: Add a screenshot of the CloudWatch Alarms list (Figure 5.40) here -->
+![CloudWatch Alarms overview](/images/5-Workshop/5.7-Monitoring/cloudwatch-alarms-overview.png "CloudWatch Alarms overview (Figure 5.40)")
 
 ### 5.8.7. Retry and Dead-letter Queue
 
@@ -316,7 +316,7 @@ SNS configuration is optional, and administrators must confirm the email subscri
 
 Based on the SAM templates, TV1 and TV2 alarms are not yet wired into a shared SNS topic.
 
-<!-- TODO: Add a screenshot of the TV4 SNS Topic and operational alert (Figure 5.42) here -->
+![SNS Topic and alarm subscription](/images/5-Workshop/5.6-Notification/sns-alarm-subscription.png "SNS Topic and alarm subscription (Figure 5.42)")
 
 ### 5.8.9. Security and Monitoring Validation
 

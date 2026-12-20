@@ -61,7 +61,7 @@ foreach ($stack in $stacks) {
 
 Kết quả mong đợi: Các stack tồn tại và ở trạng thái ổn định, chẳng hạn CREATE_COMPLETE hoặc UPDATE_COMPLETE.
 
-<!-- TODO: Thêm ảnh trạng thái bốn CloudFormation Stack trong môi trường INT (Hình 5.43) tại đây -->
+![Các CloudFormation Stack đang hoạt động trong INT và DEV](/images/5-Workshop/5.8-Cleanup/cloudformation-stacks-deleted.png "Các CloudFormation Stack đang hoạt động trong INT và DEV (Hình 5.43)")
 
 ### 5.9.3. Kiểm thử luồng xử lý dữ liệu đầu-cuối
 
@@ -97,7 +97,7 @@ Tiêu chí xác thực:
 * Các trường dữ liệu tuân thủ SourceData Contract.
 * Không trộn dữ liệu fixture vào môi trường INT.
 
-<!-- TODO: Thêm ảnh dữ liệu thời tiết được lưu trữ thành công trong SourceData (Hình 5.45) tại đây -->
+![Dữ liệu trong bảng SourceData trên DynamoDB](/images/5-Workshop/5.3-Data-collection/dynamodb-source-items.png "Dữ liệu trong bảng SourceData trên DynamoDB (Hình 5.45)")
 
 #### Bước 2. Kiểm tra TV2 tiếp nhận dữ liệu
 
@@ -150,7 +150,9 @@ Kiểm tra các trường:
 | verification | Chỉ số đánh giá dự báo |
 | advice | Khuyến nghị theo quy tắc |
 
-<!-- TODO: Thêm ảnh bản ghi BRIEFING#LATEST được tạo bởi AnalysisEngine (Hình 5.46) tại đây -->
+![Bản ghi BRIEFING#LATEST trong bảng RegionalInsights](/images/5-Workshop/5.4-Analytics/regional-insights-items.png "Bản ghi BRIEFING#LATEST trong bảng RegionalInsights (Hình 5.46a)")
+
+![Cấu trúc JSON của bản tin briefing](/images/5-Workshop/5.4-Analytics/briefing-json-structure.png "Cấu trúc JSON của bản tin briefing (Hình 5.46b)")
 
 #### Bước 4. Kiểm tra Backend API
 
@@ -177,7 +179,7 @@ $response | ConvertTo-Json -Depth 20
 
 Backend có cơ chế chuẩn hóa tên trường và kiểm tra bổ sung độ mới của dữ liệu. Vì vậy, việc đối chiếu phải dựa trên giá trị nghiệp vụ và phiên bản phân tích, không yêu cầu hai cấu trúc JSON hoàn toàn giống nhau.
 
-<!-- TODO: Thêm ảnh JSON Response của Backend API (Hình 5.47) tại đây -->
+![JSON Response từ Backend API](/images/5-Workshop/5.5-Web-API/api-curl-test.png "JSON Response từ Backend API (Hình 5.47)")
 
 #### Bước 5. Kiểm tra Dashboard
 
@@ -195,7 +197,7 @@ Lựa chọn khu vực Buôn Ma Thuột và đối chiếu các nội dung hiể
 * Chỉ số đánh giá dự báo.
 * Khuyến nghị chăm sóc.
 
-<!-- TODO: Thêm ảnh Dashboard hiển thị kết quả phân tích từ Backend API (Hình 5.48) tại đây -->
+![Dashboard hiển thị kết quả từ Backend API](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-3.png "Dashboard hiển thị kết quả từ Backend API (Hình 5.48)")
 
 ### 5.9.4. Kiểm thử luồng thông báo đầu-cuối
 
@@ -255,7 +257,7 @@ Quá trình gửi thông báo được đánh giá qua ba mức:
 
 Nếu hệ thống chạy dry-run, chỉ xác thực quá trình tiếp nhận và xử lý logic. Không xác nhận chức năng gửi email thực tế từ kết quả dry-run.
 
-<!-- TODO: Thêm ảnh Delivery Record và email được gửi đến người đăng ký (Hình 5.50) tại đây -->
+![Bản ghi Delivery Record trạng thái SENT kèm sesMessageId trong bảng Notifications](/images/5-Workshop/5.6-Notification/smoke-dedup-sent.png "Bản ghi Delivery Record trạng thái SENT kèm sesMessageId (Hình 5.50)")
 
 ### 5.9.5. Các kịch bản kiểm thử chức năng
 

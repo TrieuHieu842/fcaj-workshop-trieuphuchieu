@@ -84,7 +84,9 @@ These tests verify the collection, normalization, validation, and error-handling
 
 Expected result: All tests pass without errors.
 
-<!-- TODO: Add a screenshot of the Data Collection Pytest results (Figure 5.7) here -->
+![Data Collection Pytest results](/images/5-Workshop/5.3-Data-collection/local-pytest-pass.png "Data Collection Pytest results (Figure 5.7a)")
+
+![Local collectors execution output](/images/5-Workshop/5.3-Data-collection/local-collectors-run.png "Local collectors execution output (Figure 5.7b)")
 
 #### Folder Structure
 
@@ -166,7 +168,9 @@ Main resources created by the SAM template:
 
 Expected result: The stack reaches CREATE_COMPLETE or UPDATE_COMPLETE.
 
-<!-- TODO: Add a screenshot of the deployed CloudFormation resources (Figure 5.8) here -->
+![SAM deploy TV1 output](/images/5-Workshop/5.3-Data-collection/sam-deploy-tv1.png "SAM deploy TV1 output (Figure 5.8a)")
+
+![TV1 CloudFormation stack outputs](/images/5-Workshop/5.3-Data-collection/tv1-stack-outputs.png "TV1 CloudFormation stack outputs (Figure 5.8b)")
 
 ### 5.4.5. Configure Amazon DynamoDB
 
@@ -220,7 +224,9 @@ This is an example of the key structure, not an actual data record.
 4. Check the Partition Key, Sort Key, and Capacity Mode.
 5. Check DynamoDB Streams and Time to Live settings.
 
-<!-- TODO: Add a screenshot of the SourceData table configuration in DynamoDB (Figure 5.9) here -->
+![SourceData table schema in DynamoDB](/images/5-Workshop/5.3-Data-collection/dynamodb-source-schema.png "SourceData table schema in DynamoDB (Figure 5.9a)")
+
+![SourceData DynamoDB Streams enabled](/images/5-Workshop/5.3-Data-collection/source-stream-enabled.png "SourceData DynamoDB Streams enabled (Figure 5.9b)")
 
 ### 5.4.6. Configure AWS Lambda Data Collector
 
@@ -275,7 +281,9 @@ Other jobs can be tested using their corresponding payloads:
 
 Only run the Coffee Price task when automated price collection is permitted and enabled.
 
-<!-- TODO: Add a screenshot of the Data Collector Lambda execution result (Figure 5.10) here -->
+![Data Collector check scripts output](/images/5-Workshop/5.3-Data-collection/check-scripts-output.png "Data Collector check scripts output (Figure 5.10a)")
+
+![CloudWatch heartbeat metrics and logs](/images/5-Workshop/5.3-Data-collection/cloudwatch-heartbeat.png "CloudWatch heartbeat metrics and logs (Figure 5.10b)")
 
 ### 5.4.7. Automate Data Collection with EventBridge Scheduler
 
@@ -319,7 +327,7 @@ To enable automated coffee price collection, both EnablePriceSchedule and PriceC
 3. Select the agripulse-int-data group.
 4. Check the status, schedule expression, and Lambda target for each job.
 
-<!-- TODO: Add a screenshot of the collection schedules in EventBridge Scheduler (Figure 5.11) here -->
+![Collection schedules in EventBridge Scheduler](/images/5-Workshop/5.3-Data-collection/eventbridge-schedules.png "Collection schedules in EventBridge Scheduler (Figure 5.11)")
 
 ### 5.4.8. Data Quality and Failure Handling
 

@@ -14,7 +14,7 @@ The platform is designed using a serverless event-driven architecture that integ
 
 This workshop provides practical guidance on deploying, integrating, testing, and operating AgriPulse components on AWS.
 
-<!-- TODO: Add an actual AgriPulse UI overview screenshot here -->
+![AgriPulse Dashboard UI Overview](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "AgriPulse Dashboard UI Overview")
 
 ### 5.1.2. Problem Statement
 
@@ -49,9 +49,9 @@ AgriPulse organizes its processing workflow into four subsystems:
 
 | Subsystem | Main responsibility |
 | --- | --- |
-| Data Collection | Collect, normalize, and store coffee price and weather data. |
-| Data Analysis | Analyze price movements, weather conditions, and cultivation guidance. |
-| Web Application | Provide APIs and visualize regional information. |
+| Data Collection & Storage | Collect, normalize, and store coffee price and weather data. |
+| Analytics | Analyze price movements, weather conditions, and cultivation guidance. |
+| Web & API | Provide APIs and visualize regional information. |
 | Notification | Process daily briefings and alerts according to configured settings. |
 
 These subsystems interact through AWS services to reduce direct dependencies between components, automate data processing, and support system monitoring.

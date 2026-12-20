@@ -51,7 +51,7 @@ aws cloudformation describe-stacks --region ap-southeast-1 --query "Stacks[*].[S
 
 Xác định chính xác các Stack thuộc bốn phân hệ AgriPulse trước khi tiến hành xóa.
 
-<!-- TODO: Thêm ảnh danh sách CloudFormation Stack của AgriPulse trước khi thu hồi tài nguyên (Hình 5.62) tại đây -->
+![Danh sách CloudFormation Stack đang hoạt động trước khi thu hồi](/images/5-Workshop/5.8-Cleanup/cloudformation-stacks-deleted.png "Danh sách CloudFormation Stack đang hoạt động trước khi thu hồi (Hình 5.62)")
 
 ### 5.12.3. Thứ tự thu hồi tài nguyên
 
@@ -136,7 +136,7 @@ Trong trường hợp không sử dụng SAM CLI:
 
 Các tài nguyên có chính sách giữ lại như DeletionPolicy: Retain có thể tiếp tục tồn tại sau khi Stack đã được xóa.
 
-<!-- TODO: Thêm ảnh quá trình thu hồi CloudFormation Stack (Hình 5.64) tại đây -->
+![Làm trống S3 frontend bucket trước khi xóa stack](/images/5-Workshop/5.8-Cleanup/empty-s3-frontend.png "Làm trống S3 frontend bucket trước khi xóa stack (Hình 5.64)")
 
 ### 5.12.5. Kiểm tra tài nguyên còn tồn tại
 

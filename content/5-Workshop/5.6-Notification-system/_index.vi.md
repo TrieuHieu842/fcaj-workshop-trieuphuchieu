@@ -78,7 +78,7 @@ Trong đó:
 * aws_store.py: tương tác với DynamoDB, quản lý trạng thái gửi và gọi Amazon SES.
 * lab.py: hỗ trợ kiểm tra môi trường và thực hiện các kịch bản kiểm thử.
 
-<!-- TODO: Thêm ảnh kết quả kiểm thử cục bộ của Notification System (Hình 5.22) tại đây -->
+![Kết quả kiểm thử cục bộ Notification System](/images/5-Workshop/5.6-Notification/lab-preflight-output.png "Kết quả kiểm thử cục bộ Notification System (Hình 5.22)")
 
 ### 5.6.3. Triển khai hạ tầng Notification
 
@@ -164,7 +164,9 @@ sam deploy `
 
 Cấu hình ban đầu vô hiệu hóa polling và sử dụng dry-run để tránh gửi email ngoài ý muốn.
 
-<!-- TODO: Thêm ảnh Notification Stack trên AWS CloudFormation (Hình 5.23) tại đây -->
+![Outputs của Notification Base stack](/images/5-Workshop/5.4-Analytics/tv4-base-outputs.png "Outputs của Notification Base stack (Hình 5.23a)")
+
+![Triển khai Notification Worker stack](/images/5-Workshop/5.6-Notification/tv4-worker-deploy.png "Triển khai Notification Worker stack (Hình 5.23b)")
 
 ### 5.6.4. Cấu hình Amazon SQS
 
@@ -195,7 +197,9 @@ Khi một tin nhắn xử lý thất bại và đạt giới hạn nhận đư�
 
 Tên vật lý của các queue được CloudFormation tạo tự động. Việc tích hợp sử dụng Queue URL và ARN trong Outputs thay vì tên được giả định trước.
 
-<!-- TODO: Thêm ảnh NotificationQueue, Redrive Policy và NotificationDLQ (Hình 5.24) tại đây -->
+![Cấu hình Redrive Policy của NotificationQueue](/images/5-Workshop/5.6-Notification/sqs-dlq-redrive.png "Cấu hình Redrive Policy của NotificationQueue (Hình 5.24a)")
+
+![Tin nhắn trong NotificationDLQ](/images/5-Workshop/5.6-Notification/sqs-dlq-messages.png "Tin nhắn trong NotificationDLQ (Hình 5.24b)")
 
 ### 5.6.5. Cấu hình AWS Lambda NotificationWorker
 
@@ -235,7 +239,9 @@ Việc giới hạn concurrency giúp kiểm soát số lượt xử lý đồng
 
 Lưu ý rằng dry-run vẫn có thể tiêu thụ tin nhắn từ SQS khi polling được kích hoạt. Vì vậy, cần sử dụng queue kiểm thử riêng trong quá trình nghiệm thu.
 
-<!-- TODO: Thêm ảnh cấu hình NotificationWorker và SQS Trigger (Hình 5.25) tại đây -->
+![CloudWatch Logs chạy dry-run của NotificationWorker](/images/5-Workshop/5.6-Notification/dry-run-cloudwatch-logs.png "CloudWatch Logs chạy dry-run của NotificationWorker (Hình 5.25a)")
+
+![Bản ghi đăng ký trong bảng Notifications](/images/5-Workshop/5.6-Notification/notifications-subscription-item.png "Bản ghi đăng ký trong bảng Notifications (Hình 5.25b)")
 
 ### 5.6.6. Lưu trữ đăng ký và trạng thái gửi
 
@@ -387,7 +393,7 @@ SendMode=live
 
 Việc kích hoạt Live Mode cần thực hiện sau khi kiểm tra các tin nhắn đang tồn đọng trong queue để tránh gửi các sự kiện kiểm thử hoặc sự kiện lỗi thời.
 
-<!-- TODO: Thêm ảnh Verified Identity và cấu hình Amazon SES (Hình 5.26) tại đây -->
+![Verified Identity trên Amazon SES](/images/5-Workshop/5.6-Notification/ses-verified-identities.png "Verified Identity trên Amazon SES (Hình 5.26)")
 
 ### 5.6.10. Idempotency và xử lý lỗi gửi
 

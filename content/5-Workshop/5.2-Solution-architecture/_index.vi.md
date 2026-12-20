@@ -14,7 +14,7 @@ Hệ thống được tổ chức thành bốn phân hệ độc lập, đảm n
 
 Kiến trúc tách biệt quá trình thu thập và phân tích dữ liệu với quá trình phục vụ người dùng. Kết quả phân tích được tính toán trước và lưu trữ, cho phép ứng dụng web truy xuất thông tin mà không cần thực hiện lại toàn bộ quá trình xử lý tại mỗi yêu cầu.
 
-<!-- TODO: Chèn sơ đồ kiến trúc tổng thể AgriPulse (draw.io) tại đây -->
+![Sơ đồ kiến trúc tổng thể AgriPulse](/images/architecture/AgriPulse.png "Sơ đồ kiến trúc tổng thể AgriPulse")
 
 ### 5.2.2. Các dịch vụ AWS và vai trò
 

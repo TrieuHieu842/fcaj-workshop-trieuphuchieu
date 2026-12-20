@@ -29,7 +29,9 @@ Người dùng có thể truy cập ứng dụng thông qua Amazon CloudFront m�
 
 Dashboard đóng vai trò là giao diện cung cấp thông tin cho người dùng cuối, giúp người dùng tiếp cận dữ liệu giá cà phê, thời tiết và các kết quả phân tích của hệ thống.
 
-<!-- TODO: Thêm ảnh giao diện tổng quan AgriPulse Dashboard trên môi trường INT (Hình 5.55) tại đây -->
+Đường dẫn Dashboard trực tuyến: [https://d2escos1j99vfn.cloudfront.net/](https://d2escos1j99vfn.cloudfront.net/)
+
+![Giao diện tổng quan AgriPulse Dashboard trên môi trường INT](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "Giao diện tổng quan AgriPulse Dashboard trên môi trường INT (Hình 5.55)")
 
 #### Luồng trình diễn hệ thống
 
@@ -56,7 +58,7 @@ Các nội dung kiểm chứng:
 
 Kết quả mong đợi: Dữ liệu giá cà phê và thời tiết được cập nhật tự động, đáp ứng đầu vào cho phân hệ Analytics.
 
-<!-- TODO: Thêm ảnh dữ liệu thu thập được lưu trữ trong Amazon DynamoDB (Hình 5.57) tại đây -->
+![Dữ liệu thu thập được lưu trong bảng SourceData](/images/5-Workshop/5.3-Data-collection/dynamodb-source-items.png "Dữ liệu thu thập được lưu trong bảng SourceData (Hình 5.57)")
 
 #### 2. TV2 - Analytics
 
@@ -72,7 +74,9 @@ Các nội dung kiểm chứng:
 
 Kết quả mong đợi: Phân hệ Analytics tạo được kết quả phân tích phù hợp với dữ liệu nguồn và cung cấp đầu ra cho các phân hệ liên quan.
 
-<!-- TODO: Thêm ảnh kết quả phân tích được lưu trữ trong bảng RegionalInsights (Hình 5.58) tại đây -->
+![Kết quả phân tích lưu trong bảng RegionalInsights](/images/5-Workshop/5.4-Analytics/regional-insights-items.png "Kết quả phân tích lưu trong bảng RegionalInsights (Hình 5.58a)")
+
+![Kết quả gọi rebuild phân tích thủ công](/images/5-Workshop/5.4-Analytics/invoke-rebuild-output.png "Kết quả gọi rebuild phân tích thủ công (Hình 5.58b)")
 
 #### 3. TV3 - Web & API
 
@@ -88,9 +92,11 @@ Các nội dung kiểm chứng:
 
 Kết quả mong đợi: Người dùng có thể truy cập Dashboard và xem thông tin được cung cấp từ các phân hệ xử lý dữ liệu.
 
-<!-- TODO: Thêm ảnh kết quả phản hồi HTTP API (Hình 5.59) tại đây -->
+![Kết quả phản hồi HTTP API](/images/5-Workshop/5.5-Web-API/api-curl-test.png "Kết quả phản hồi HTTP API (Hình 5.59)")
 
-<!-- TODO: Thêm ảnh dữ liệu được hiển thị trên AgriPulse Dashboard (Hình 5.60) tại đây -->
+![Dữ liệu hiển thị trên AgriPulse Dashboard - Thời tiết và Khuyến nghị](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-2.png "Dữ liệu hiển thị trên AgriPulse Dashboard - Thời tiết và Khuyến nghị (Hình 5.60a)")
+
+![Dữ liệu hiển thị trên AgriPulse Dashboard - Chi tiết Canh tác](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-3.png "Dữ liệu hiển thị trên AgriPulse Dashboard - Chi tiết Canh tác (Hình 5.60b)")
 
 #### 4. TV4 - Notification
 
@@ -106,7 +112,7 @@ Các nội dung kiểm chứng:
 
 Kết quả mong đợi: Email được gửi đến đối tượng nhận phù hợp, với nội dung tương ứng với sự kiện được xử lý.
 
-<!-- TODO: Thêm ảnh email thông báo AgriPulse được nhận thành công (Hình 5.61) tại đây -->
+![Bản ghi gửi thông báo trạng thái SENT kèm sesMessageId](/images/5-Workshop/5.6-Notification/smoke-dedup-sent.png "Bản ghi gửi thông báo trạng thái SENT kèm sesMessageId (Hình 5.61)")
 
 ### 5.11.4. Kiểm chứng hoạt động tích hợp End-to-End
 
@@ -135,10 +141,10 @@ Trong phạm vi kiến trúc và mã nguồn tích hợp, AgriPulse hình thành
 
 | Khía cạnh | Kết quả về thiết kế và triển khai mã nguồn |
 | --- | --- |
-| Data Collection | Xây dựng quy trình thu thập và lưu trữ dữ liệu theo lịch |
+| Data Collection & Storage | Xây dựng quy trình thu thập và lưu trữ dữ liệu theo lịch |
 | Data Integration | Kết nối các phân hệ thông qua dữ liệu và sự kiện |
 | Analytics | Xây dựng quy trình phân tích và tạo bản tin |
-| Web Application | Cung cấp giao diện Dashboard và HTTP API |
+| Web & API | Cung cấp giao diện Dashboard và HTTP API |
 | Notification | Xây dựng quy trình gửi thông báo qua email |
 | Infrastructure | Khai báo hạ tầng bằng AWS SAM |
 | Monitoring | Tích hợp cơ chế ghi nhật ký và giám sát |

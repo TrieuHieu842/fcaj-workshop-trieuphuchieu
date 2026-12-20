@@ -78,7 +78,7 @@ Key files:
 * aws_store.py: interacts with DynamoDB, tracks delivery states, and calls Amazon SES.
 * lab.py: helps verify the environment and run smoke test scenarios.
 
-<!-- TODO: Add a screenshot of the Notification System local test results (Figure 5.22) here -->
+![Notification System local preflight check](/images/5-Workshop/5.6-Notification/lab-preflight-output.png "Notification System local preflight check (Figure 5.22)")
 
 ### 5.6.3. Deploy Notification Infrastructure
 
@@ -164,7 +164,9 @@ sam deploy `
 
 The initial setup keeps polling disabled and uses dry-run mode to avoid sending unintended emails.
 
-<!-- TODO: Add a screenshot of the Notification Stack in AWS CloudFormation (Figure 5.23) here -->
+![Notification Base stack outputs](/images/5-Workshop/5.4-Analytics/tv4-base-outputs.png "Notification Base stack outputs (Figure 5.23a)")
+
+![Notification Worker stack deployment](/images/5-Workshop/5.6-Notification/tv4-worker-deploy.png "Notification Worker stack deployment (Figure 5.23b)")
 
 ### 5.6.4. Configure Amazon SQS
 
@@ -195,7 +197,9 @@ When a message fails processing and reaches the maximum receive count, SQS moves
 
 Physical queue names are generated automatically by CloudFormation. Integration uses the Queue URL and ARN from Outputs rather than hardcoded names.
 
-<!-- TODO: Add a screenshot of NotificationQueue, Redrive Policy, and NotificationDLQ (Figure 5.24) here -->
+![NotificationQueue Redrive Policy](/images/5-Workshop/5.6-Notification/sqs-dlq-redrive.png "NotificationQueue Redrive Policy (Figure 5.24a)")
+
+![Messages in NotificationDLQ](/images/5-Workshop/5.6-Notification/sqs-dlq-messages.png "Messages in NotificationDLQ (Figure 5.24b)")
 
 ### 5.6.5. Configure AWS Lambda NotificationWorker
 
@@ -235,7 +239,9 @@ Limiting concurrency keeps concurrent executions under control and reduces the r
 
 Note that dry-run mode still consumes messages from SQS when polling is enabled. Use a separate test queue during acceptance testing.
 
-<!-- TODO: Add a screenshot of NotificationWorker and SQS Trigger settings (Figure 5.25) here -->
+![NotificationWorker dry-run CloudWatch logs](/images/5-Workshop/5.6-Notification/dry-run-cloudwatch-logs.png "NotificationWorker dry-run CloudWatch logs (Figure 5.25a)")
+
+![Notifications table subscription item](/images/5-Workshop/5.6-Notification/notifications-subscription-item.png "Notifications table subscription item (Figure 5.25b)")
 
 ### 5.6.6. Configure Subscription and Delivery Storage
 
@@ -387,7 +393,7 @@ Keep SourceTableName and InsightsName unchanged, and provide the verified SesFro
 
 Before turning on Live Mode, check for any leftover messages in the queue so test or outdated events are not sent out.
 
-<!-- TODO: Add a screenshot of the Verified Identity and Amazon SES settings (Figure 5.26) here -->
+![Amazon SES verified identities](/images/5-Workshop/5.6-Notification/ses-verified-identities.png "Amazon SES verified identities (Figure 5.26)")
 
 ### 5.6.10. Idempotency and Failure Handling
 

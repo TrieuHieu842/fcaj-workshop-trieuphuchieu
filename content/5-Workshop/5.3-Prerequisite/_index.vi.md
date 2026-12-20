@@ -123,9 +123,9 @@ AWS-AgriPulse/
 
 | Phân hệ | AWS SAM Template |
 | --- | --- |
-| Data Collection | data-collection/template.yaml |
+| Data Collection & Storage | data-collection/template.yaml |
 | Analytics | analytics/template.yaml |
-| Web API | web-api/infrastructure/template.yaml |
+| Web & API | web-api/infrastructure/template.yaml |
 | Notification | notification/template.yaml |
 
 <!-- TODO: Thêm ảnh cấu trúc repository tại nhánh integration/agripulse (Hình 5.3) tại đây -->
@@ -163,7 +163,7 @@ aws sts get-caller-identity
 
 Kết quả mong đợi: AWS CLI trả về thông tin tài khoản và danh tính IAM đang thực hiện yêu cầu.
 
-<!-- TODO: Thêm ảnh kết quả xác thực AWS CLI (Hình 5.4) tại đây -->
+![Kết quả xác thực AWS CLI](/images/5-Workshop/5.2-Prerequisite/aws-sso-identity.png "Kết quả xác thực AWS CLI (Hình 5.4)")
 
 #### Bước 2. Chuẩn bị cấu hình DEV và INT
 

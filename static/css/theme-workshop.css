@@ -235,3 +235,12 @@ img[src*="#checkin"] {
   margin: 1rem auto;
   border-radius: 6px;
 }
+
+img[src*="#avatar"] {
+  width: 300px !important;
+  height: 300px !important;
+  object-fit: cover;
+  display: block;
+  margin: 0.75rem 0;
+  border-radius: 8px;
+}

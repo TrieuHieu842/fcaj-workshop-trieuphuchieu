@@ -14,7 +14,7 @@ The system is organized into four independent subsystems responsible for data co
 
 The architecture separates data collection and analysis from user-facing requests. Analytical results are precomputed and stored so the web application can fetch them directly without rerunning the entire processing pipeline on every request.
 
-<!-- TODO: Add the AgriPulse overall architecture diagram (draw.io) here -->
+![AgriPulse Overall Architecture Diagram](/images/architecture/AgriPulse.png "AgriPulse Overall Architecture Diagram")
 
 ### 5.2.2. AWS Services and Responsibilities
 

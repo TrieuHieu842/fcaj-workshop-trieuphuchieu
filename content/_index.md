@@ -17,7 +17,7 @@ chapter: false
 
 &emsp; **University:** HCMUTE
 
-&emsp; **Major:** IMFORMATION TECHNOLOGY
+&emsp; **Major:** INFORMATION TECHNOLOGY
 
 &emsp; **Class:** FCAJ-2026
 
@@ -27,7 +27,7 @@ chapter: false
 
 &emsp; **Internship Duration:** 01/10/2026 - 30/12/2026
 
-![Profile picture](/images/avt.jpg)
+![Profile picture](/images/avt.jpg#avatar)
 
 ### Report Content
 

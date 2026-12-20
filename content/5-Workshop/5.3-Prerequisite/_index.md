@@ -123,9 +123,9 @@ AWS-AgriPulse/
 
 | Subsystem | AWS SAM Template |
 | --- | --- |
-| Data Collection | data-collection/template.yaml |
+| Data Collection & Storage | data-collection/template.yaml |
 | Analytics | analytics/template.yaml |
-| Web API | web-api/infrastructure/template.yaml |
+| Web & API | web-api/infrastructure/template.yaml |
 | Notification | notification/template.yaml |
 
 <!-- TODO: Add a screenshot of the repository structure on the integration/agripulse branch (Figure 5.3) here -->
@@ -163,7 +163,7 @@ aws sts get-caller-identity
 
 Expected result: The AWS CLI returns your account ID and active IAM identity details.
 
-<!-- TODO: Add a screenshot of the AWS CLI caller identity output (Figure 5.4) here -->
+![AWS CLI caller identity output](/images/5-Workshop/5.2-Prerequisite/aws-sso-identity.png "AWS CLI caller identity output (Figure 5.4)")
 
 #### Step 2. Prepare DEV and INT Parameters
 

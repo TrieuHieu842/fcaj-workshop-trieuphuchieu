@@ -94,7 +94,9 @@ npm run dev
 
 Trong môi trường phát triển, frontend có thể sử dụng dữ liệu fixture để kiểm tra giao diện mà không yêu cầu kết nối đến các dịch vụ AWS.
 
-<!-- TODO: Thêm ảnh kết quả kiểm thử Backend và build Frontend (Hình 5.29) tại đây -->
+![Kết quả kiểm thử Backend TV3](/images/5-Workshop/5.5-Web-API/tv3-backend-tests.png "Kết quả kiểm thử Backend TV3 (Hình 5.29a)")
+
+![Kết quả build Frontend và đồng bộ S3](/images/5-Workshop/5.5-Web-API/frontend-build-sync.png "Kết quả build Frontend và đồng bộ S3 (Hình 5.29b)")
 
 ### 5.7.3. Triển khai hạ tầng ứng dụng
 
@@ -164,7 +166,9 @@ Các thông tin đầu ra bao gồm:
 | BucketName | Tên bucket lưu trữ frontend |
 | DistributionId | ID CloudFront Distribution |
 
-<!-- TODO: Thêm ảnh Application Stack và CloudFormation Outputs (Hình 5.30) tại đây -->
+![Kết quả triển khai SAM stack TV3](/images/5-Workshop/5.5-Web-API/tv3-sam-deploy.png "Kết quả triển khai SAM stack TV3 (Hình 5.30a)")
+
+![CloudFormation Outputs của Application Stack TV3](/images/5-Workshop/5.5-Web-API/tv3-stack-outputs.png "CloudFormation Outputs của Application Stack TV3 (Hình 5.30b)")
 
 ### 5.7.4. Cấu hình AWS Lambda Backend
 
@@ -263,7 +267,7 @@ Invoke-RestMethod -Uri "$ApiUrl/regions/dl-bmt/weather"
 
 Các phản hồi dữ liệu được thiết kế với Cache-Control: no-store nhằm hạn chế sử dụng lại dữ liệu phân tích đã cũ.
 
-<!-- TODO: Thêm ảnh API Gateway Routes và kết quả kiểm thử API (Hình 5.32) tại đây -->
+![Kết quả kiểm thử API bằng curl](/images/5-Workshop/5.5-Web-API/api-curl-test.png "Kết quả kiểm thử API bằng curl (Hình 5.32)")
 
 ### 5.7.6. Tích hợp DynamoDB và kiểm tra độ mới dữ liệu
 
@@ -357,7 +361,7 @@ aws s3 sync .\dist "s3://$BucketName" `
 
 Không sử dụng public ACL khi upload.
 
-<!-- TODO: Thêm ảnh các tệp frontend được lưu trữ trong S3 Bucket (Hình 5.33) tại đây -->
+![Kiểm thử frontend cục bộ với fixture](/images/5-Workshop/5.5-Web-API/frontend-local-fixture.png "Kiểm thử frontend cục bộ với fixture (Hình 5.33)")
 
 ### 5.7.8. Cấu hình Amazon CloudFront
 
@@ -394,13 +398,15 @@ aws cloudfront create-invalidation `
 
 Sau khi Distribution hoàn tất triển khai, truy cập website bằng địa chỉ WebUrl từ CloudFormation Outputs.
 
-<!-- TODO: Thêm ảnh CloudFront Distribution và Origin Access Control (Hình 5.35) tại đây -->
+![Cấu hình CloudFront OAC và S3 bucket policy](/images/5-Workshop/5.5-Web-API/cloudfront-oac-policy.png "Cấu hình CloudFront OAC và S3 bucket policy (Hình 5.35)")
 
 ### 5.7.9. Triển khai giao diện Dashboard
 
 Dashboard AgriPulse được thiết kế để cung cấp các thông tin cần thiết cho người trồng cà phê Robusta theo từng khu vực, truy cập thông qua địa chỉ WebUrl trên Amazon CloudFront.
 
-<!-- TODO: Thêm ảnh giao diện Dashboard AgriPulse trên CloudFront tại đây -->
+![Giao diện Dashboard AgriPulse trên CloudFront - Tổng quan](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "Giao diện Dashboard AgriPulse trên CloudFront - Tổng quan")
+
+![Giao diện Dashboard AgriPulse trên CloudFront - Chi tiết](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-2.png "Giao diện Dashboard AgriPulse trên CloudFront - Chi tiết")
 
 Các chức năng giao diện:
 

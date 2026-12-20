@@ -29,7 +29,9 @@ Users can open the application through Amazon CloudFront without installing any 
 
 The Dashboard serves as the end-user interface, giving farmers access to coffee prices, weather conditions, and analytical insights.
 
-<!-- TODO: Add a screenshot of the AgriPulse Dashboard overview in INT (Figure 5.55) here -->
+Live Dashboard URL: [https://d2escos1j99vfn.cloudfront.net/](https://d2escos1j99vfn.cloudfront.net/)
+
+![AgriPulse Dashboard overview in INT](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "AgriPulse Dashboard overview in INT (Figure 5.55)")
 
 #### System Demo Flows
 
@@ -56,7 +58,7 @@ Checks to verify:
 
 Expected result: Coffee price and weather data are updated automatically, providing clean inputs for Analytics.
 
-<!-- TODO: Add a screenshot of collected data stored in Amazon DynamoDB (Figure 5.57) here -->
+![Collected data stored in SourceData table](/images/5-Workshop/5.3-Data-collection/dynamodb-source-items.png "Collected data stored in SourceData table (Figure 5.57)")
 
 #### 2. TV2 - Analytics
 
@@ -72,7 +74,9 @@ Checks to verify:
 
 Expected result: Analytics produces results matching the source data and provides outputs for downstream subsystems.
 
-<!-- TODO: Add a screenshot of analysis results stored in RegionalInsights (Figure 5.58) here -->
+![Analysis results stored in RegionalInsights](/images/5-Workshop/5.4-Analytics/regional-insights-items.png "Analysis results stored in RegionalInsights (Figure 5.58a)")
+
+![Manual rebuild invocation output](/images/5-Workshop/5.4-Analytics/invoke-rebuild-output.png "Manual rebuild invocation output (Figure 5.58b)")
 
 #### 3. TV3 - Web & API
 
@@ -88,9 +92,11 @@ Checks to verify:
 
 Expected result: Users can open the Dashboard and view up-to-date insights from the data processing pipeline.
 
-<!-- TODO: Add a screenshot of the HTTP API response (Figure 5.59) here -->
+![HTTP API response](/images/5-Workshop/5.5-Web-API/api-curl-test.png "HTTP API response (Figure 5.59)")
 
-<!-- TODO: Add a screenshot of data displayed on the AgriPulse Dashboard (Figure 5.60) here -->
+![Data displayed on AgriPulse Dashboard - Weather and Advice](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-2.png "Data displayed on AgriPulse Dashboard - Weather and Advice (Figure 5.60a)")
+
+![Data displayed on AgriPulse Dashboard - Cultivation View](/images/5-Workshop/5.5-Web-API/agripulse-web-ui-3.png "Data displayed on AgriPulse Dashboard - Cultivation View (Figure 5.60b)")
 
 #### 4. TV4 - Notification
 
@@ -106,7 +112,7 @@ Checks to verify:
 
 Expected result: Emails reach the right subscribers with content matching the processed event.
 
-<!-- TODO: Add a screenshot of a delivered AgriPulse notification email (Figure 5.61) here -->
+![Notification delivery records with SENT status and sesMessageId](/images/5-Workshop/5.6-Notification/smoke-dedup-sent.png "Notification delivery records with SENT status and sesMessageId (Figure 5.61)")
 
 ### 5.11.4. End-to-End Integration Verification
 
@@ -135,10 +141,10 @@ Within the scope of the integrated architecture and codebase, AgriPulse forms a 
 
 | Area | Design and Implementation Outcome |
 | --- | --- |
-| Data Collection | Built scheduled data collection and storage workflows |
+| Data Collection & Storage | Built scheduled data collection and storage workflows |
 | Data Integration | Connected subsystems through data tables and events |
 | Analytics | Built data analysis and daily briefing generation |
-| Web Application | Delivered the Dashboard UI and HTTP API |
+| Web & API | Delivered the Dashboard UI and HTTP API |
 | Notification | Built email notification workflows |
 | Infrastructure | Defined infrastructure using AWS SAM |
 | Monitoring | Integrated logging and operational monitoring |
