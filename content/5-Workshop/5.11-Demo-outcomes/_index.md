@@ -31,6 +31,10 @@ The Dashboard serves as the end-user interface, giving farmers access to coffee 
 
 Live Dashboard URL: [https://d2escos1j99vfn.cloudfront.net/](https://d2escos1j99vfn.cloudfront.net/)
 
+Demo Video on YouTube: [https://www.youtube.com/watch?v=zPE-Jdbjm0k](https://www.youtube.com/watch?v=zPE-Jdbjm0k)
+
+{{< youtube zPE-Jdbjm0k >}}
+
 ![AgriPulse Dashboard overview in INT](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "AgriPulse Dashboard overview in INT (Figure 5.55)")
 
 #### System Demo Flows

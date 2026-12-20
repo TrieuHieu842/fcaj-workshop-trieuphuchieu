@@ -31,6 +31,10 @@ Dashboard đóng vai trò là giao diện cung cấp thông tin cho người dù
 
 Đường dẫn Dashboard trực tuyến: [https://d2escos1j99vfn.cloudfront.net/](https://d2escos1j99vfn.cloudfront.net/)
 
+Video Demo trên YouTube: [https://www.youtube.com/watch?v=zPE-Jdbjm0k](https://www.youtube.com/watch?v=zPE-Jdbjm0k)
+
+{{< youtube zPE-Jdbjm0k >}}
+
 ![Giao diện tổng quan AgriPulse Dashboard trên môi trường INT](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "Giao diện tổng quan AgriPulse Dashboard trên môi trường INT (Hình 5.55)")
 
 #### Luồng trình diễn hệ thống
