@@ -22,7 +22,7 @@ The goal is to support a pilot-scale workload, make good use of AWS Free Tier li
 
 ### 5.10.2. Cost Estimation Assumptions
 
-The estimate is based on the system configuration and the [DAU_VAO_PRICING_CALCULATOR.csv](https://github.com/TrieuHieu842/AWS-AgriPulse/blob/integration/agripulse/notification/docs/DAU_VAO_PRICING_CALCULATOR.csv) reference file on the project's integration branch.
+The estimate is based on the system configuration and expected monthly workload for the INT environment.
 
 | Parameter | Value |
 | --- | --- |
@@ -73,37 +73,28 @@ Under AWS Lambda pricing, the monthly Free Tier includes 1 million requests and 
 
 ### 5.10.4. Cost Breakdown by AWS Service
 
-| AWS Service | Expected Monthly Usage | Pricing Basis |
-| --- | --- | --- |
-| Amazon EventBridge Scheduler | 4,770 invocations | Number of invocations |
-| AWS Lambda | 65,750 invocations | Requests and GB-seconds |
-| Amazon DynamoDB | To be measured | Reads, writes, and storage |
-| DynamoDB Streams | To be measured | Billable stream read usage |
-| Amazon SQS | To be measured | Requests and polling |
-| Amazon API Gateway | 50,000 HTTP requests | Requests and data transfer |
-| Amazon S3 | To be measured | Storage and requests |
-| Amazon CloudFront | To be measured | Requests and data transfer |
-| Amazon SES | 1,000 emails | Outbound emails and email data |
-| Amazon CloudWatch | To be measured | Logs, metrics, and alarms |
-| Amazon SNS | To be measured | Publish and delivery requests |
-| AWS Budgets | 1 recommended budget | Budget type and features used |
+The table below shows the AWS Pricing Calculator estimate for the Asia Pacific Singapore region, dated December 20, 2026, before any discounts or Free Tier credits.
 
-#### Partial Cost Estimate for Services with Input Data
+| AWS Service | Assumed Monthly Usage | Estimated Cost USD/month |
+| --- | --- | ---: |
+| Amazon CloudWatch | 15 standard alarms at $1.50, 20 custom metrics at $6.00, 1 GB log ingestion at $0.70, 0.5 GB-Mo log storage at $0.015 | $8.2150 |
+| Amazon CloudFront | 100,000 HTTPS requests at $0.12, 5 GB outbound data transfer at $0.60 | $0.7200 |
+| AWS Lambda | 65,750 requests at $0.0132, 25,478.125 GB-s compute at $0.4246 | $0.4378 |
+| Amazon DynamoDB | 1.2M read units at $0.171, 0.2M write units at $0.142, 1 GB-Mo storage at $0.00 | $0.3130 |
+| Amazon SQS | 300,000 requests including polling, retry, and DLQ | $0.1200 |
+| Amazon SES | 1,000 email recipients | $0.1000 |
+| Amazon API Gateway | 50,000 HTTP API requests | $0.0625 |
+| Amazon S3 | 1 GB-Mo Standard at $0.025, 1,000 PUT at $0.005, 10,000 GET at $0.004 | $0.0340 |
+| Amazon EventBridge Scheduler | 4,770 scheduled invocations | $0.0000 |
+| Amazon SNS | 100 publishes and 100 email notifications | $0.0000 |
+| Total estimated cost before discounts | 20 usage lines, $10.0023 exact | $10.00 |
+| Historical cost in Calculator export | Historical usage shown in Calculator export, not verified billing | $0.00 |
 
-Using reference pricing for AWS Lambda x86 and HTTP API in Singapore, along with the Amazon SES Essentials tier assumption:
+Notes:
 
-| Service | Estimated Monthly Cost |
-| --- | --- |
-| Lambda - Requests | $0.0132 |
-| Lambda - Compute | $0.4248 |
-| EventBridge Scheduler - Within Free Tier | $0.0000 |
-| API Gateway - HTTP API Requests | $0.0625 |
-| Amazon SES - 1,000 emails | $0.1600 |
-| Partial subtotal | $0.6605 |
-
-This partial estimate does not deduct Lambda or API Gateway Free Tier allowances. It also excludes DynamoDB, SQS, S3, CloudFront, CloudWatch, SNS, data transfer fees, surcharges, and taxes.
-
-Therefore, 0.66 USD/month is not the complete operating cost of AgriPulse.
+* CloudWatch is the largest part of the estimate at $8.22, around 82% of the total, because the estimate reserves room for 20 custom metrics alongside 15 standard alarms.
+* The historical cost of $0.00 in the Calculator export does not confirm zero actual project charges. Actual cost is not yet verified because no separate AWS Billing or Cost Explorer report for AgriPulse INT is attached.
+* This estimate does not include DEV resources, taxes, or unexpected retry spikes.
 
 ### 5.10.5. Estimate with AWS Pricing Calculator
 
@@ -146,7 +137,7 @@ After entering all parameters:
 * Check the total estimated monthly cost.
 * Export the estimate to keep as workshop evidence.
 
-<!-- TODO: Add a screenshot of the AgriPulse cost estimate in AWS Pricing Calculator (Figure 5.53) here -->
+![AgriPulse AWS Pricing Calculator estimate at $10.00 per month before discounts and $0.00 historical spend](/images/5-Workshop/5.10-Cost-optimization/agripulse_cost.png "Figure 5.53 - AgriPulse cost estimate on AWS Pricing Calculator")
 
 ### 5.10.6. Cost Optimization Strategies
 
@@ -213,9 +204,9 @@ If the budget is already created through AWS SAM, do not create a duplicate budg
 
 AWS Budgets only tracks spending and sends alerts. Setting a budget does not automatically stop AWS services when the limit is reached.
 
-![AWS Budgets overview showing account Free Tier budget ($200.00, $0.00 actual spend)](/images/5-Workshop/5.7-Monitoring/aws-budget-10usd.png "AWS Budgets account overview - Free Tier $200.00 budget at $0.00 actual spend (Figure 5.54)")
+![AWS Budgets overview showing the account Free Tier budget of $200.00 with $0.00 actual spend](/images/5-Workshop/5.7-Monitoring/aws-budget-10usd.png "Figure 5.54 - AWS Budgets account overview")
 
-> Note: This screenshot shows the AWS account's default `$200.00` Free Tier/credit budget (`My-200$-budget`, `$0.00` actual spend). The project-level lab budget target configured in `notification/template.yaml` (conditional on `CreateAccountBudget=true`) is `$10/month`.
+> Note: This screenshot shows the default $200.00 Free Tier budget on the AWS account with $0.00 actual spend. The target lab budget for AgriPulse is $10 per month.
 
 ### 5.10.8. Summary
 

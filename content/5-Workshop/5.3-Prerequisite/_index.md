@@ -115,7 +115,6 @@ AWS-AgriPulse/
 |-- analytics/            (TV2 - Data analysis and event generation)
 |-- web-api/              (TV3 - Backend API and frontend)
 |-- notification/         (TV4 - Notifications and operations)
-|-- AgriPulse_TV1_README.md
 |-- .gitignore
 ```
 

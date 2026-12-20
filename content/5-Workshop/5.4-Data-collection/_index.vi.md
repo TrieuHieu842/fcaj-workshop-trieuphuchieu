@@ -193,7 +193,7 @@ On-demand capacity phù hợp với khối lượng truy cập thay đổi theo 
 
 #### Thiết kế khóa dữ liệu
 
-Cấu trúc khóa được xác định trong SourceData Contract v1:
+Bảng SourceData sử dụng cấu trúc khóa sau:
 
 | Loại dữ liệu | Partition Key (PK) | Sort Key (SK) |
 | --- | --- | --- |

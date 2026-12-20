@@ -22,7 +22,7 @@ Mục tiêu của thiết kế là đáp ứng nhu cầu sử dụng ở quy mô
 
 ### 5.10.2. Giả định ước tính chi phí
 
-Dự toán được xây dựng dựa trên cấu hình hệ thống và tài liệu [DAU_VAO_PRICING_CALCULATOR.csv](https://github.com/TrieuHieu842/AWS-AgriPulse/blob/integration/agripulse/notification/docs/DAU_VAO_PRICING_CALCULATOR.csv) thuộc nhánh tích hợp của dự án.
+Dự toán được xây dựng dựa trên cấu hình hệ thống và mức tải dự kiến hằng tháng của môi trường INT.
 
 | Thông số | Giá trị |
 | --- | --- |
@@ -73,37 +73,28 @@ Theo chính sách định giá AWS Lambda, hạn mức miễn phí hằng tháng
 
 ### 5.10.4. Chi phí theo từng dịch vụ AWS
 
-| Dịch vụ AWS | Mức sử dụng dự kiến/tháng | Cơ sở tính chi phí |
-| --- | --- | --- |
-| Amazon EventBridge Scheduler | 4.770 lượt kích hoạt | Số lượt kích hoạt |
-| AWS Lambda | 65.750 lượt thực thi | Request và GB-seconds |
-| Amazon DynamoDB | Cần đo lường | Đọc, ghi và lưu trữ dữ liệu |
-| DynamoDB Streams | Cần đo lường | Mức sử dụng luồng dữ liệu chịu phí |
-| Amazon SQS | Cần đo lường | Request và polling |
-| Amazon API Gateway | 50.000 HTTP requests | Số lượt gọi và truyền dữ liệu |
-| Amazon S3 | Cần đo lường | Lưu trữ và request |
-| Amazon CloudFront | Cần đo lường | Request và truyền dữ liệu |
-| Amazon SES | 1.000 email | Email gửi đi và dữ liệu email |
-| Amazon CloudWatch | Cần đo lường | Logs, metrics và alarms |
-| Amazon SNS | Cần đo lường | Publish và delivery requests |
-| AWS Budgets | 1 ngân sách đề xuất | Loại ngân sách và tính năng sử dụng |
+Bảng dưới đây ghi lại kết quả dự toán từ AWS Pricing Calculator tại vùng Asia Pacific Singapore, ngày 20/12/2026, tính trước ưu đãi và hạn mức Free Tier.
 
-#### Dự toán phần chi phí có đủ dữ liệu đầu vào
+| Dịch vụ AWS | Mức sử dụng giả định mỗi tháng | Chi phí ước tính USD/tháng |
+| --- | --- | ---: |
+| Amazon CloudWatch | 15 alarm tiêu chuẩn $1,50, 20 custom metrics $6,00, 1 GB log ingest $0,70, 0,5 GB-Mo lưu log $0,015 | $8,2150 |
+| Amazon CloudFront | 100.000 HTTPS requests $0,12, 5 GB truyền dữ liệu ra $0,60 | $0,7200 |
+| AWS Lambda | 65.750 requests $0,0132, 25.478,125 GB-s compute $0,4246 | $0,4378 |
+| Amazon DynamoDB | 1,2 triệu RRU $0,171, 0,2 triệu WRU $0,142, 1 GB-Mo lưu trữ $0,00 | $0,3130 |
+| Amazon SQS | 300.000 request tính phí gồm polling, retry và DLQ | $0,1200 |
+| Amazon SES | 1.000 lượt người nhận email | $0,1000 |
+| Amazon API Gateway | 50.000 HTTP API requests | $0,0625 |
+| Amazon S3 | 1 GB-Mo Standard $0,025, 1.000 PUT $0,005, 10.000 GET $0,004 | $0,0340 |
+| Amazon EventBridge Scheduler | 4.770 lượt kích hoạt theo lịch | $0,0000 |
+| Amazon SNS | 100 lượt publish và 100 thông báo email | $0,0000 |
+| Tổng chi phí ước tính trước ưu đãi | 20 dòng sử dụng, chính xác $10,0023 | $10,00 |
+| Chi phí lịch sử trên Calculator | Số liệu lịch sử trong bản xuất Calculator, chưa phải hóa đơn thực tế | $0,00 |
 
-Áp dụng mức giá tham chiếu cho AWS Lambda x86 và HTTP API tại Singapore, cùng giả định sử dụng gói Amazon SES Essentials:
+Ghi chú:
 
-| Dịch vụ | Chi phí ước tính/tháng |
-| --- | --- |
-| Lambda - Requests | $0,0132 |
-| Lambda - Compute | $0,4248 |
-| EventBridge Scheduler - Trong hạn mức miễn phí | $0,0000 |
-| API Gateway - HTTP API Requests | $0,0625 |
-| Amazon SES - 1.000 email | $0,1600 |
-| Tổng chi phí một phần | $0,6605 |
-
-Mức dự toán trên chưa khấu trừ hạn mức miễn phí của Lambda và API Gateway. Đồng thời, dự toán chưa bao gồm DynamoDB, SQS, S3, CloudFront, CloudWatch, SNS, phí truyền dữ liệu, các khoản phụ phí và thuế.
-
-Do đó, 0,66 USD/tháng không phải tổng chi phí vận hành hoàn chỉnh của AgriPulse.
+* CloudWatch chiếm phần lớn nhất trong dự toán với $8,22, khoảng 82% tổng chi phí, do bản dự toán chừa mức dự phòng 20 custom metrics đi kèm 15 alarm tiêu chuẩn.
+* Chỉ tiêu chi phí lịch sử $0,00 trên Calculator không chứng minh hệ thống không phát sinh phí thực tế. Chi phí thực tế chưa được xác nhận do chưa có báo cáo AWS Billing hoặc Cost Explorer tách riêng cho AgriPulse INT.
+* Dự toán này chưa tính tài nguyên môi trường DEV, thuế và các đợt retry bất thường.
 
 ### 5.10.5. Ước tính bằng AWS Pricing Calculator
 
@@ -146,7 +137,7 @@ Sau khi nhập đầy đủ thông số:
 * Kiểm tra tổng chi phí dự kiến hằng tháng.
 * Xuất bản dự toán để lưu làm minh chứng Workshop.
 
-<!-- TODO: Thêm ảnh kết quả ước tính chi phí AgriPulse trên AWS Pricing Calculator (Hình 5.53) tại đây -->
+![Dự toán chi phí AgriPulse trên AWS Pricing Calculator ở mức $10,00 mỗi tháng trước ưu đãi và chi phí thực tế $0,00](/images/5-Workshop/5.10-Cost-optimization/agripulse_cost.png "Hình 5.53 - Dự toán chi phí AgriPulse trên AWS Pricing Calculator")
 
 ### 5.10.6. Chiến lược tối ưu chi phí
 
@@ -213,9 +204,9 @@ Nếu ngân sách đã được tạo thông qua AWS SAM, không cần tạo l�
 
 AWS Budgets có chức năng theo dõi và cảnh báo chi phí. Việc thiết lập ngân sách không đồng nghĩa với việc AWS sẽ tự động ngừng cung cấp dịch vụ khi đạt giới hạn chi tiêu.
 
-![Tổng quan AWS Budgets hiển thị ngân sách Free Tier của tài khoản ($200.00, chi tiêu thực tế $0.00)](/images/5-Workshop/5.7-Monitoring/aws-budget-10usd.png "Tổng quan AWS Budgets tài khoản - ngân sách Free Tier $200.00, chi tiêu thực tế $0.00 (Hình 5.54)")
+![Tổng quan AWS Budgets hiển thị ngân sách Free Tier $200,00 của tài khoản với chi tiêu thực tế $0,00](/images/5-Workshop/5.7-Monitoring/aws-budget-10usd.png "Hình 5.54 - Tổng quan AWS Budgets của tài khoản")
 
-> Lưu ý: Ảnh này hiển thị ngân sách Free Tier/credit mặc định của tài khoản AWS (`My-200$-budget`, mức `$200.00`, chi tiêu thực tế `$0.00`). Mục tiêu ngân sách lab của dự án được khai báo trong `notification/template.yaml` (bật có điều kiện với `CreateAccountBudget=true`) là `$10/tháng`.
+> Lưu ý: Ảnh này hiển thị ngân sách Free Tier mặc định $200,00 của tài khoản AWS với chi tiêu thực tế $0,00. Mục tiêu ngân sách lab của dự án AgriPulse là $10 mỗi tháng.
 
 ### 5.10.8. Đánh giá
 

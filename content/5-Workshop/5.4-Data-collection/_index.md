@@ -193,7 +193,7 @@ On-demand capacity handles traffic spikes during scheduled runs without manual c
 
 #### Key Design
 
-Key patterns are defined in SourceData Contract v1:
+The SourceData table uses the following key patterns:
 
 | Data Type | Partition Key (PK) | Sort Key (SK) |
 | --- | --- | --- |

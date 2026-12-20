@@ -115,7 +115,6 @@ AWS-AgriPulse/
 |-- analytics/            (TV2 - Phân tích dữ liệu và tạo sự kiện)
 |-- web-api/              (TV3 - Backend API và frontend)
 |-- notification/         (TV4 - Thông báo và vận hành)
-|-- AgriPulse_TV1_README.md
 |-- .gitignore
 ```
 

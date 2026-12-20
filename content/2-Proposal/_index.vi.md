@@ -149,28 +149,26 @@ Các lựa chọn trên đáp ứng năm trụ cột AWS Well-Architected: Opera
 
 ### 4. Dự toán chi phí AWS theo dịch vụ
 
-Dự toán sử dụng kịch bản 30 ngày tại Region Singapore với tải giả định 50.000 lượt gọi HTTP API và 1.000 email mỗi tháng.
+Dự toán áp dụng cho kịch bản 30 ngày tại vùng Asia Pacific Singapore với tải giả định 50.000 lượt gọi HTTP API và 1.000 lượt người nhận email mỗi tháng. Bảng dưới đây lấy từ kết quả AWS Pricing Calculator ngày 20/12/2026, tính trước ưu đãi và hạn mức Free Tier.
 
-| Hạng mục | Khối lượng giả định mỗi tháng | Dự toán tham chiếu USD |
-| --- | --- | --- |
-| EventBridge Scheduler | 4.770 lượt kích hoạt | 0 nếu còn hạn mức miễn phí |
-| AWS Lambda thu thập dữ liệu | 1.860 request, 4.650 GB-s | 0,0779 |
-| AWS Lambda phân tích | 12.390 request, 18.585 GB-s | 0,3122 |
-| AWS Lambda Web và API | 50.000 request, 1.875 GB-s | 0,0413 |
-| AWS Lambda thông báo | 1.500 request, 375 GB-s | 0,0066 |
-| HTTP API | 50.000 request | 0,0625 |
-| Amazon SES Essentials | 1.000 email | 0,1600 |
-| DynamoDB và Streams | RRU/WRU, lưu trữ, đọc stream chịu phí | Đo lường thực tế |
-| SQS và DLQ | Send, receive, delete, polling, retry | Đo lường thực tế |
-| S3 và CloudFront | Lưu trữ, request, truyền dữ liệu | Đo lường thực tế |
-| CloudWatch và SNS | Log ingest, retention, alarm, metric, thông báo | Đo lường thực tế |
-| DEV và các chi phí khác | Tách riêng khỏi INT, cộng vào chi phí tài khoản | Đo lường thực tế |
+| Hạng mục | Khối lượng giả định mỗi tháng | Chi phí ước tính USD/tháng |
+| --- | --- | ---: |
+| Amazon CloudWatch | 15 alarm tiêu chuẩn $1,50, 20 custom metrics $6,00, 1 GB log ingest $0,70, 0,5 GB-Mo lưu log $0,015 | 8,2150 |
+| Amazon CloudFront | 100.000 HTTPS requests $0,12, 5 GB truyền dữ liệu ra $0,60 | 0,7200 |
+| AWS Lambda | 65.750 requests $0,0132, 25.478,125 GB-s compute $0,4246 | 0,4378 |
+| Amazon DynamoDB | 1,2 triệu RRU $0,171, 0,2 triệu WRU $0,142, 1 GB-Mo lưu trữ $0,00 | 0,3130 |
+| Amazon SQS | 300.000 request tính phí gồm polling, retry và DLQ | 0,1200 |
+| Amazon SES | 1.000 lượt người nhận email | 0,1000 |
+| Amazon API Gateway | 50.000 HTTP API requests | 0,0625 |
+| Amazon S3 | 1 GB-Mo Standard $0,025, 1.000 PUT $0,005, 10.000 GET $0,004 | 0,0340 |
+| Amazon EventBridge Scheduler | 4.770 lượt kích hoạt theo lịch | 0,0000 |
+| Amazon SNS | 100 lượt publish và 100 thông báo email | 0,0000 |
+| Tổng chi phí ước tính trước ưu đãi | 20 dòng sử dụng, chính xác $10,0023 | 10,00 |
+| Chi phí lịch sử trên Calculator | Số liệu lịch sử trong bản xuất Calculator, chưa phải hóa đơn thực tế | 0,00 |
 
-Cơ sở lượt chạy: thu thập thời tiết hiện tại 1.440, dự báo 240, giá 120, lịch sử và đánh giá dự báo 60, tick phân tích 2.880, bản tin ngày 30, cùng phần xử lý sự kiện từ Streams.
+Cơ sở lượt chạy gồm 1.440 lượt thời tiết hiện tại, 240 lượt dự báo, 120 lượt giá cà phê, 60 lượt lịch sử và kiểm chứng, 2.880 lượt tick phân tích và 30 lượt bản tin ngày, tổng cộng 4.770 lượt theo lịch cùng 9.480 lượt xử lý sự kiện giả định từ Streams.
 
-Tổng tải Lambda dự kiến là 65.750 request và 25.485 GB-s mỗi tháng. Áp dụng đơn giá tham chiếu tại Singapore cho Lambda x86, HTTP API và Amazon SES Essentials, phần chi phí có đủ dữ liệu đầu vào ước tính khoảng 0,66 USD mỗi tháng trước khi khấu trừ hạn mức miễn phí và chưa bao gồm các hạng mục đo lường thực tế, truyền dữ liệu, phụ phí và thuế.
-
-<!-- TODO: Bổ sung bản xuất AWS Pricing Calculator hoàn chỉnh và dữ liệu Billing/Cost Explorer thực tế tại đây -->
+CloudWatch chiếm tỷ trọng lớn nhất với $8,22, khoảng 82% tổng chi phí, do chừa mức dự phòng 20 custom metrics đi kèm 15 alarm tiêu chuẩn. Chỉ tiêu chi phí lịch sử $0,00 trên Calculator không chứng minh hệ thống không phát sinh phí thực tế, vì chưa có báo cáo AWS Billing hoặc Cost Explorer tách riêng cho AgriPulse INT. Dự toán chưa bao gồm tài nguyên môi trường DEV, thuế và các đợt retry bất thường.
 
 ### 5. Thành viên dự án
 
