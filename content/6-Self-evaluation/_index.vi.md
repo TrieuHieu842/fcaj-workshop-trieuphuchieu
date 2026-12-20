@@ -21,6 +21,6 @@ pre: " <b> 6. </b> "
 
 ### 6.2. Nhận xét chung
 
-Qua chương trình FCAJ, tôi đã cải thiện kiến thức về điện toán đám mây và có cơ hội vận dụng các dịch vụ AWS vào dự án thực tế. Việc trực tiếp phát triển phân hệ thu thập và lưu trữ dữ liệu giúp tôi hiểu rõ hơn về kiến trúc Serverless, xử lý dữ liệu và giám sát hệ thống.
+Qua chương trình FCAJ, em đã cải thiện kiến thức về điện toán đám mây và có cơ hội vận dụng các dịch vụ AWS vào dự án thực tế. Việc trực tiếp phát triển phân hệ thu thập và lưu trữ dữ liệu giúp em hiểu rõ hơn về kiến trúc Serverless, xử lý dữ liệu và giám sát hệ thống.
 
-Bên cạnh những kết quả đạt được, tôi vẫn cần cải thiện kinh nghiệm thiết kế kiến trúc, xử lý sự cố và quản lý thời gian. Đây cũng là những kỹ năng tôi muốn tiếp tục phát triển sau chương trình.
+Bên cạnh những kết quả đạt được, em vẫn cần cải thiện kinh nghiệm thiết kế kiến trúc, xử lý sự cố và quản lý thời gian. Đây cũng là những kỹ năng em muốn tiếp tục phát triển sau chương trình.

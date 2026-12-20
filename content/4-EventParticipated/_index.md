@@ -8,8 +8,6 @@ pre: " <b> 4. </b> "
 
 ### Participated Events Summary
 
-Minimum requirement: **3 events** with valid check-in photos clearly showing your face (store photos under `static/images/events/`).
-
 ### [Event 1](4.1-event1/)
 &emsp;Event Name: Cloud Mastery – Building and Operating AI Agents  
 &emsp;Date & Time: 14/11/2026 (09:00 – 12:00, UTC+7)  

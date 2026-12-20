@@ -8,8 +8,6 @@ pre: " <b> 4. </b> "
 
 ### Tổng hợp các sự kiện đã tham gia
 
-Yêu cầu bắt buộc: tối thiểu **3 sự kiện** có ảnh check-in **rõ mặt hợp lệ** (lưu ảnh trong `static/images/events/`).
-
 ### [Event 1](4.1-event1/)
 &emsp;Tên sự kiện: Cloud Mastery – Xây dựng và vận hành AI Agent  
 &emsp;Thời gian: 14/11/2026 (09:00 – 12:00, UTC+7)  
