@@ -12,7 +12,7 @@ AgriPulse is built on a serverless, event-driven architecture on AWS in the Asia
 
 The system is organized into four independent subsystems responsible for data collection, analysis, information delivery, and notifications. Each subsystem is deployed using AWS SAM and AWS CloudFormation, and they connect through DynamoDB tables, DynamoDB Streams, and Amazon SQS.
 
-The architecture separates data collection and analysis from user-facing requests. Analytical results are precomputed and stored so the web application can fetch them directly without rerunning the entire processing pipeline on every request.
+The architecture separates data collection and analysis from user-facing requests. Analytical results are calculated in advance and stored so the web application can fetch them directly without rerunning the entire processing pipeline on every request.
 
 ![AgriPulse Overall Architecture Diagram](/images/architecture/AgriPulse.png "AgriPulse Overall Architecture Diagram")
 
@@ -59,7 +59,7 @@ AnalysisEngine identifies business events from analysis results or scheduled bri
 
 Events are saved using the Outbox pattern before being sent to the Notification Queue. NotificationWorker reads messages from SQS and checks subscriber details, price thresholds, expiration times, data versions, and delivery status.
 
-When business rules and email settings are met, the worker sends the email through Amazon SES. The processing status is recorded in DynamoDB to prevent duplicate sends and support reconciliation.
+When business rules and email settings are met, the worker sends the email through Amazon SES. The processing status is recorded in DynamoDB to prevent duplicate sends and support status tracking.
 
 ### 5.2.4. Data Model and Integration
 
@@ -91,11 +91,11 @@ Deploying the Notification Base stack before the Analytics Stack provides the SQ
 
 ### 5.2.6. Architectural Design Decisions
 
-| Design Decision | Rationale |
+| Design Decision | Reason |
 | --- | --- |
 | Serverless Architecture | Reduces server management overhead and fits scheduled workloads well. |
 | Event-Driven Processing | Triggers analysis on data changes and avoids tight coupling between subsystems. |
-| Precomputed Analytics | Computes and stores results ahead of time to reduce work during user requests. |
+| Prepared Analytics Results | Computes and stores results ahead of time to reduce work during user requests. |
 | Asynchronous Notification | Separates email sending from the data analysis pipeline. |
 | Outbox Pattern | Helps recover events that have not yet been pushed to the queue. |
 | Retry, DLQ, and Idempotency | Handles delivery failures cleanly and prevents duplicate notifications. |

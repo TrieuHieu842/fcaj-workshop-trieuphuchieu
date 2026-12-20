@@ -18,7 +18,7 @@ pre: " <b> 2. </b> "
 
 ### 1. Background and Motivation
 
-#### 1.1. Executive Overview
+#### 1.1. Project Overview
 
 Robusta coffee growers in Vietnam's Central Highlands need market prices, weather updates, and cultivation information. These data are distributed across several sources, making regular collection and comparison inconvenient.
 
@@ -70,12 +70,12 @@ Four SAM stacks separate operational responsibilities and integrate through data
 
 | Subsystem | SAM template | Main responsibilities |
 | --- | --- | --- |
-| Data Collection & Storage | data-collection/template.yaml | Scheduled Lambda acquisition, normalization, and DynamoDB SourceData storage. |
+| Data Collection & Storage | data-collection/template.yaml | Scheduled Lambda data collection, normalization, and DynamoDB SourceData storage. |
 | Analytics | analytics/template.yaml | DynamoDB Streams and scheduled Lambda analysis, Configuration and RegionalInsights storage, notification requests to SQS. |
 | Web & API | web-api/infrastructure/template.yaml | HTTP API, read Lambda, and static frontend via S3 and CloudFront. |
 | Notification | notification/template.yaml | SQS, DLQ, notification Lambda, Notifications table, and Amazon SES. |
 
-Source data to dashboard: price and weather sources -> scheduled collector Lambda -> DynamoDB SourceData -> Streams and Analytics Lambda -> RegionalInsights. The user loads the frontend via CloudFront and S3. The frontend calls the HTTP API, whose Lambda reads authorized DynamoDB data and returns precomputed results, avoiding repeating the full analysis on each page request.
+Source data to dashboard: price and weather sources -> scheduled collector Lambda -> DynamoDB SourceData -> Streams and Analytics Lambda -> RegionalInsights. The user loads the frontend via CloudFront and S3. The frontend calls the HTTP API, whose Lambda reads authorized DynamoDB data and returns results prepared in advance, avoiding repeating the full analysis on each page request.
 
 Eligible event to email: Analytics identifies an eligible notification event and records the result and processing state under the outbox design -> SQS Notification Queue -> Notification Lambda checks recipient eligibility, state, version, and duplicates -> Amazon SES. Retry, DLQ, and recovery mechanisms improve reliability and limit duplicate sends.
 
@@ -83,7 +83,7 @@ Eligible event to email: Analytics identifies an eligible notification event and
 
 #### 2.2. AWS Service Selection
 
-| AWS Service | Rationale |
+| AWS Service | Reason |
 | --- | --- |
 | AWS Lambda | Event-driven and scheduled compute without continuous server maintenance. |
 | Amazon EventBridge Scheduler | Periodic data collection, analytics, and briefing execution. |
@@ -100,7 +100,7 @@ Eligible event to email: Analytics identifies an eligible notification event and
 The architecture intentionally avoids the following services because they do not fit the system's workload and actual scope:
 
 * Amazon EC2: Collection runs on schedules and analytics runs on events with light traffic, so pay-per-execution AWS Lambda avoids paying for idle always-on servers and OS maintenance.
-* Amazon RDS: Coffee prices, weather records, configurations, and precomputed insights are queried by PK/SK keys and tied directly to DynamoDB Streams, making DynamoDB On-demand a better fit without fixed relational database instance costs.
+* Amazon RDS: Coffee prices, weather records, configurations, and insights prepared in advance are queried by PK/SK keys and tied directly to DynamoDB Streams, making DynamoDB On-demand a better fit without fixed relational database instance costs.
 * Dedicated VPC and NAT Gateway: Lambda functions only call public HTTPS data APIs and managed AWS services via IAM without accessing private network resources, avoiding hourly NAT Gateway charges.
 * Amazon Bedrock: Cultivation advice is generated deterministically by a Rule Engine using weather thresholds and reviewed agronomic rules, keeping outputs predictable without model inference costs.
 * AWS IoT: Weather data is gathered from public regional APIs at pilot scale rather than from physical field sensors.
@@ -116,16 +116,16 @@ AWS SAM defines separate stacks for the four subsystems. Members develop in para
 | Access | Least-privilege IAM, no hard-coded credentials, and no sensitive log content. |
 | Infrastructure and data | HTTPS, private S3 with OAC, and service-level encryption at rest. |
 | Reliability | Bounded retries, idempotency, outbox and DLQ controls, plus checks for stale data, duplicate messages, and source failures. |
-| Observability | CloudWatch Logs, Metrics, and Alarms for the pipeline and queues. |
-| Performance and cost | Precomputed results, event-driven Lambda, usage monitoring, right-sizing, and cleanup. |
+| Monitoring | CloudWatch Logs, Metrics, and Alarms for the pipeline and queues. |
+| Performance and cost | Results prepared in advance, event-driven Lambda, usage monitoring, right-sizing, and cleanup. |
 
 These choices address Operational Excellence, Security, Reliability, Performance Efficiency, and Cost Optimization.
 
-### 3. Activities and Deliverables
+### 3. Activities and Outputs
 
 #### 3.1. Four-Week Plan
 
-| Phase | Main Activities | Expected Deliverables |
+| Phase | Main Activities | Expected Outputs |
 | --- | --- | --- |
 | Week 1 - Discovery and design | Review sources, requirements, and workflows, agree on Data Contract, architecture, IAM, roles, and fixtures. | Proposal, preliminary diagram, contract, and project plan. |
 | Week 2 - Development and DEV | Build four subsystems in parallel, create SAM templates, deploy independently, test, and share integration parameters. | Four DEV subsystems, sample data, and integration instructions. |
@@ -174,7 +174,7 @@ CloudWatch is the largest cost item at $8.22, around 82% of the total, because t
 
 | Member | Subsystem | Main Responsibilities |
 | --- | --- | --- |
-| Member 1 | Data Collection & Storage | Acquisition, normalization, DynamoDB SourceData, Scheduler, Data Contract, source monitoring, DEV and INT deployment. |
+| Member 1 | Data Collection & Storage | Data collection, normalization, DynamoDB SourceData, Scheduler, Data Contract, source monitoring, DEV and INT deployment. |
 | Member 2 | Analytics | Analytics, Configuration and RegionalInsights, outputs, events/outbox, and integration. |
 | Member 3 | Web & API | HTTP API, backend Lambda, Dashboard, S3 and CloudFront, retrieval validation. |
 | Member 4 | Notification | Queue/DLQ, worker, SES, failure and duplicate handling, and cost coordination. |
@@ -194,16 +194,16 @@ The four members work independently and coordinate contracts, configuration, and
 
 AWS Budgets provides monitoring alerts rather than an automatic spending ceiling.
 
-#### 6.2. Risk and Mitigation
+#### 6.2. Risks and Solutions
 
-| Risk | Mitigation |
+| Risk | Solution |
 | --- | --- |
 | Price page or usage terms change | Verify permission, validate records, and use permitted CSV fallback when applicable. |
 | Missing or stale weather data | Bounded retries, retain last valid results, display freshness, and limit sensitive advice. |
 | Insufficient historical data or farm-level mismatch | Suppress insufficient-sample statistics and disclose representative locations and reanalysis limitations. |
 | Integration issues or duplicate events | Stable Data Contract, independent DEV, retry/idempotency tests, outbox, and DLQ controls. |
 | Failed or duplicate email | Check recipient eligibility, quota, and send state, distinguishing SES acceptance from inbox receipt. |
-| Unsupported cultivation rules | Use reviewed and referenced guidance, avoiding dosage or precise irrigation prescriptions. |
+| Unsupported cultivation rules | Use reviewed and referenced guidance, avoiding dosage or exact irrigation instructions. |
 | Excess cost or limited AWS access | Budget alerts, usage measurement, IAM review, and cleanup. |
 
 ### 7. Overall Verification

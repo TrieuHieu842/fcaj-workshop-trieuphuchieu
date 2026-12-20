@@ -1,5 +1,5 @@
 ---
-title: "Trình diễn, kết quả và bài học kinh nghiệm"
+title: "Demo, kết quả và bài học kinh nghiệm"
 date: 2026-12-19
 weight: 11
 chapter: false
@@ -10,7 +10,7 @@ pre: " <b> 5.11. </b> "
 
 Phần này trình bày cách kiểm chứng hoạt động của AgriPulse sau khi tích hợp bốn phân hệ trên môi trường AWS INT tại Singapore (ap-southeast-1).
 
-Quá trình trình diễn tập trung vào khả năng vận hành xuyên suốt của hệ thống, từ thu thập dữ liệu, phân tích, cung cấp thông tin trên Dashboard đến gửi thông báo qua email.
+Phần demo tập trung vào khả năng vận hành xuyên suốt của hệ thống, từ thu thập dữ liệu, phân tích, cung cấp thông tin trên Dashboard đến gửi thông báo qua email.
 
 Các mục tiêu kiểm chứng bao gồm:
 
@@ -21,7 +21,7 @@ Các mục tiêu kiểm chứng bao gồm:
 * Khả năng gửi thông báo khi sự kiện đáp ứng điều kiện.
 * Khả năng giám sát và phát hiện lỗi trong quá trình vận hành.
 
-### 5.11.2. Trình diễn sản phẩm
+### 5.11.2. Demo sản phẩm
 
 #### Truy cập AgriPulse Dashboard
 
@@ -37,7 +37,7 @@ Video Demo trên YouTube: [https://www.youtube.com/watch?v=zPE-Jdbjm0k](https://
 
 ![Giao diện tổng quan AgriPulse Dashboard trên môi trường INT](/images/5-Workshop/5.5-Web-API/agripulse-web-ui.png "Giao diện tổng quan AgriPulse Dashboard trên môi trường INT (Hình 5.55)")
 
-#### Luồng trình diễn hệ thống
+#### Luồng demo hệ thống
 
 Quá trình Demo được chia thành hai luồng nghiệp vụ chính:
 

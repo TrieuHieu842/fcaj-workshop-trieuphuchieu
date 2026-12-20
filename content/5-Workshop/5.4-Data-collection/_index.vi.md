@@ -108,7 +108,7 @@ data-collection/
 
 ### 5.4.4. Triển khai hạ tầng bằng AWS SAM
 
-AWS SAM được sử dụng để định nghĩa và triển khai tài nguyên AWS thông qua Infrastructure as Code (IaC). Cách tiếp cận này đảm bảo cấu hình hạ tầng có thể tái lập và quản lý nhất quán giữa môi trường DEV và INT.
+AWS SAM được sử dụng để định nghĩa và triển khai tài nguyên AWS thông qua Infrastructure as Code (IaC). Cách tiếp cận này đảm bảo cấu hình hạ tầng có thể triển khai lại và quản lý nhất quán giữa môi trường DEV và INT.
 
 #### Bước 1. Chuẩn bị Lambda deployment package
 

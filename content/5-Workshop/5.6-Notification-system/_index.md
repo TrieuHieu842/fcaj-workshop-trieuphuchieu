@@ -458,7 +458,7 @@ When the OpsEmail parameter is provided, the SAM template creates an Amazon SNS 
 
 * Transient errors: The worker returns a failure status so SQS redelivers the message.
 * Data or schema errors: Messages move to the DLQ after reaching the retry limit.
-* Unknown send errors: The state is preserved for manual review and reconciliation.
+* Unknown send errors: The state is preserved for manual review and status tracking.
 * Expired events: Skipped without sending.
 * DLQ Redrive: Performed after identifying and fixing the root cause.
 

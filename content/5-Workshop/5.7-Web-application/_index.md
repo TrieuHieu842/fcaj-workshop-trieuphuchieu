@@ -271,7 +271,7 @@ API responses include Cache-Control: no-store to prevent clients from reusing st
 
 ### 5.7.6. Integrate DynamoDB and Data Freshness
 
-BackendApi does not collect data or recalculate analytics directly. Instead, it reads the precomputed outputs written by AnalysisEngine.
+BackendApi does not collect data or recalculate analytics directly. Instead, it reads the outputs prepared in advance by AnalysisEngine.
 
 Configuration query:
 

@@ -18,7 +18,7 @@ pre: " <b> 2. </b> "
 
 ### 1. Bối cảnh và động lực
 
-#### 1.1. Tổng quan điều hành
+#### 1.1. Tổng quan dự án
 
 Người trồng cà phê Robusta tại Tây Nguyên cần theo dõi giá thu mua, điều kiện thời tiết và thông tin chăm sóc cây theo thời điểm canh tác. Những thông tin này phân bố ở nhiều nguồn, khiến việc tra cứu, tổng hợp và theo dõi biến động đòi hỏi nhiều thao tác.
 
@@ -44,7 +44,7 @@ Mục tiêu là tích hợp bốn phân hệ tự động trên AWS, giúp ngư�
 | Phân tích | Khung thời tiết phù hợp, tổng hợp mưa và ET0, nội dung chăm sóc theo quy tắc có nguồn tham chiếu. |
 | Đánh giá dự báo | So sánh dự báo lịch sử với dữ liệu tham chiếu và công bố chỉ số khi đủ mẫu kiểm chứng. |
 | Web và thông báo | Dashboard, HTTP API, bản tin và thông báo email theo cấu hình người nhận hợp lệ. |
-| Vận hành | Triển khai bằng AWS SAM, logging, monitoring, retry, DLQ, kiểm soát chi phí và thu hồi tài nguyên. |
+| Vận hành | Triển khai bằng AWS SAM, logging, monitoring, retry, DLQ, kiểm soát chi phí và dọn dẹp tài nguyên. |
 
 Người dùng chọn khu vực để xem giá, biến động, thông tin thời tiết và nội dung canh tác tham khảo. Khi một sự kiện đáp ứng điều kiện được cấu hình, hệ thống tạo yêu cầu thông báo email đến người nhận hợp lệ.
 
@@ -52,7 +52,7 @@ Người dùng chọn khu vực để xem giá, biến động, thông tin thờ
 
 * Dữ liệu nguồn được thu thập, chuẩn hóa, ghi nhận và xử lý xuyên suốt giữa bốn phân hệ.
 * Dashboard truy xuất và hiển thị đúng dữ liệu API, thông báo tới đúng người nhận đủ điều kiện.
-* Có thể tái lập quá trình triển khai, quan sát lỗi và kiểm soát tài nguyên cùng chi phí.
+* Có thể triển khai lại dễ dàng, theo dõi lỗi và kiểm soát tài nguyên cùng chi phí.
 * Mã nguồn, sơ đồ, minh chứng và tài liệu Workshop song ngữ đầy đủ để người khác hiểu và thực hành.
 
 #### 1.5. Giả định và ràng buộc
@@ -94,7 +94,7 @@ Luồng sự kiện đến email: phân hệ phân tích xác định sự kiệ
 | Amazon SES | Gửi email theo người nhận và sự kiện đủ điều kiện. |
 | AWS IAM | Giới hạn quyền theo chức năng của từng phân hệ. |
 | Amazon CloudWatch | Quản lý logs, metrics và alarms phục vụ theo dõi nguồn dữ liệu, xử lý và hàng đợi. |
-| AWS SAM và CloudFormation | Quản lý hạ tầng bằng mã, triển khai lại và thu hồi theo stack. |
+| AWS SAM và CloudFormation | Quản lý hạ tầng bằng mã, triển khai lại và dọn dẹp theo stack. |
 | AWS Budgets và Amazon SNS | Cảnh báo chi phí và vận hành theo cấu hình. |
 
 Kiến trúc không sử dụng các dịch vụ dưới đây vì chưa phù hợp với đặc thù tải và phạm vi thực tế của hệ thống:
@@ -116,8 +116,8 @@ Sử dụng AWS SAM để khai báo và triển khai các stack riêng cho từn
 | Truy cập | IAM theo quyền tối thiểu, không lưu cứng thông tin xác thực và không ghi dữ liệu nhạy cảm trong log. |
 | Hạ tầng và dữ liệu | HTTPS, S3 private với OAC, mã hóa mặc định của dịch vụ. |
 | Độ tin cậy | Retry có giới hạn, idempotency, Outbox và DLQ, kiểm tra dữ liệu cũ, message trùng và lỗi nguồn. |
-| Quan sát | CloudWatch Logs, Metrics và Alarms cho pipeline và hàng đợi. |
-| Hiệu năng và chi phí | Tính trước kết quả, Lambda theo sự kiện, theo dõi mức sử dụng và thu hồi tài nguyên không dùng. |
+| Giám sát | CloudWatch Logs, Metrics và Alarms cho pipeline và hàng đợi. |
+| Hiệu năng và chi phí | Tính trước kết quả, Lambda theo sự kiện, theo dõi mức sử dụng và dọn dẹp tài nguyên không dùng. |
 
 Các lựa chọn trên đáp ứng năm trụ cột AWS Well-Architected: Operational Excellence, Security, Reliability, Performance Efficiency và Cost Optimization.
 
@@ -130,7 +130,7 @@ Các lựa chọn trên đáp ứng năm trụ cột AWS Well-Architected: Opera
 | Tuần 1 - Nghiên cứu và thiết kế | Khảo sát nguồn dữ liệu, yêu cầu, phân tích nghiệp vụ, thống nhất Data Contract, kiến trúc, IAM, phân công và fixture. | Proposal, sơ đồ sơ bộ, hợp đồng dữ liệu và kế hoạch nhóm. |
 | Tuần 2 - Phát triển và DEV | Bốn thành viên phát triển, tạo SAM template, triển khai độc lập, kiểm thử đơn vị và chia sẻ thông số kết nối. | Bốn phân hệ DEV, dữ liệu mẫu và hướng dẫn ghép nối. |
 | Tuần 3 - Tích hợp INT | Triển khai stack theo phụ thuộc, kết nối nguồn -> phân tích -> API/Dashboard và sự kiện -> email, kiểm lỗi, lịch chạy và độ mới. | Nhánh tích hợp, Dashboard INT và kết quả kiểm thử tích hợp. |
-| Tuần 4 - Kiểm thử và hoàn thiện | Kiểm thử E2E, IAM, lỗi/retry/DLQ, hiệu năng và chi phí, hoàn thiện sơ đồ, Pricing Calculator, Workshop song ngữ, Demo và thu hồi tài nguyên. | Bộ minh chứng, tài liệu Workshop, dự toán và sản phẩm hoàn chỉnh. |
+| Tuần 4 - Kiểm thử và hoàn thiện | Kiểm thử E2E, IAM, lỗi/retry/DLQ, hiệu năng và chi phí, hoàn thiện sơ đồ, Pricing Calculator, Workshop song ngữ, Demo và dọn dẹp tài nguyên. | Bộ minh chứng, tài liệu Workshop, dự toán và sản phẩm hoàn chỉnh. |
 
 #### 3.2. Ngoài phạm vi
 
@@ -145,7 +145,7 @@ Các lựa chọn trên đáp ứng năm trụ cột AWS Well-Architected: Opera
 2. Triển khai Notification Base và Data Collection, cung cấp output và parameter cho phân hệ phân tích.
 3. Tích hợp phân hệ phân tích cùng Web/API và Notification Worker theo phụ thuộc giữa các stack.
 4. Bật lịch và thông báo có kiểm soát, kiểm thử E2E và giám sát.
-5. Công bố Dashboard phục vụ Demo, lưu minh chứng trước khi thu hồi tài nguyên hết sử dụng.
+5. Công bố Dashboard phục vụ Demo, lưu minh chứng trước khi dọn dẹp tài nguyên hết sử dụng.
 
 ### 4. Dự toán chi phí AWS theo dịch vụ
 
@@ -190,7 +190,7 @@ Bốn thành viên phát triển độc lập, trao đổi về hợp đồng d�
 | Thành viên | 4 thành viên trong 4 tuần. |
 | Hạ tầng | Tài khoản AWS được cấp quyền, môi trường DEV và INT tại Singapore, GitHub, SAM CLI và AWS CLI. |
 | Ngân sách | Mục tiêu 10 USD mỗi tháng cấp tài khoản, cảnh báo tại 50%, 80% và 100%. |
-| Kiểm soát | Serverless và on-demand, giảm thao tác thừa, kiểm soát TTL và retention, tắt DEV khi không dùng, chỉ thu hồi INT sau đánh giá. |
+| Kiểm soát | Serverless và on-demand, giảm thao tác thừa, kiểm soát TTL và retention, tắt DEV khi không dùng, chỉ dọn dẹp INT sau đánh giá. |
 
 AWS Budgets cung cấp cảnh báo theo dõi, không phải mức trần tự động ngắt dịch vụ.
 
@@ -204,7 +204,7 @@ AWS Budgets cung cấp cảnh báo theo dõi, không phải mức trần tự đ
 | Lỗi tích hợp hoặc phát trùng sự kiện | Data Contract ổn định, DEV riêng, kiểm tra retry, idempotency, Outbox và DLQ. |
 | Email lỗi hoặc gửi trùng | Kiểm tra điều kiện người nhận, quota và trạng thái gửi, phân biệt SES chấp nhận với email vào hộp thư. |
 | Quy tắc thiếu căn cứ | Chỉ dùng nội dung đã rà soát, dẫn nguồn, không kê liều hoặc xác định tưới chính xác. |
-| Chi phí tăng hoặc thiếu quyền AWS | Cảnh báo ngân sách, đo mức sử dụng, rà soát IAM và thu hồi tài nguyên hết sử dụng. |
+| Chi phí tăng hoặc thiếu quyền AWS | Cảnh báo ngân sách, đo mức sử dụng, rà soát IAM và dọn dẹp tài nguyên hết sử dụng. |
 
 ### 7. Kiểm tra tổng hợp
 
@@ -217,7 +217,7 @@ AWS Budgets cung cấp cảnh báo theo dõi, không phải mức trần tự đ
 | Web và API | API trả dữ liệu phù hợp, Dashboard truy xuất và hiển thị đúng. |
 | Thông báo | Sự kiện hợp lệ tạo yêu cầu gửi đến đúng người nhận, kiểm chứng email thực nhận. |
 | Độ tin cậy và bảo mật | Kiểm tra retry, trùng lặp, DLQ và log, xác minh quyền truy cập frontend và backend. |
-| Workshop | Tái lập từ mã nguồn SAM, có minh chứng, Pricing Calculator và quy trình thu hồi. |
+| Workshop | Triển khai lại từ mã nguồn SAM, có minh chứng, Pricing Calculator và quy trình dọn dẹp. |
 
 #### 7.2. Quy trình kiểm tra
 

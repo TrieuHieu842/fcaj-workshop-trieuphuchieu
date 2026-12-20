@@ -1,5 +1,5 @@
 ---
-title: "Thu hồi tài nguyên"
+title: "Dọn dẹp tài nguyên"
 date: 2026-12-19
 weight: 12
 chapter: false
@@ -8,15 +8,15 @@ pre: " <b> 5.12. </b> "
 
 ### 5.12.1. Tổng quan
 
-Sau khi hoàn thành Workshop, các tài nguyên AWS không còn được sử dụng cần được thu hồi nhằm hạn chế chi phí phát sinh và tránh duy trì những thành phần không cần thiết.
+Sau khi hoàn thành Workshop, các tài nguyên AWS không còn được sử dụng cần được dọn dẹp nhằm hạn chế chi phí phát sinh và tránh duy trì những thành phần không cần thiết.
 
-Do AgriPulse được triển khai bằng AWS SAM và AWS CloudFormation, phần lớn tài nguyên có thể được thu hồi thông qua việc xóa các CloudFormation Stack tương ứng.
+Do AgriPulse được triển khai bằng AWS SAM và AWS CloudFormation, phần lớn tài nguyên có thể được dọn dẹp thông qua việc xóa các CloudFormation Stack tương ứng.
 
-Tuy nhiên, hệ thống gồm bốn phân hệ có sự phụ thuộc lẫn nhau. Vì vậy, quá trình thu hồi cần được thực hiện theo đúng thứ tự để tránh lỗi và hạn chế ảnh hưởng đến các tài nguyên dùng chung.
+Tuy nhiên, hệ thống gồm bốn phân hệ có sự phụ thuộc lẫn nhau. Vì vậy, quá trình dọn dẹp cần được thực hiện theo đúng thứ tự để tránh lỗi và hạn chế ảnh hưởng đến các tài nguyên dùng chung.
 
-Lưu ý: Chỉ thực hiện xóa môi trường INT sau khi đã hoàn thành Demo, đánh giá Workshop và lưu đầy đủ minh chứng. Nếu Dashboard vẫn cần hoạt động để phục vụ chấm điểm, hãy giữ nguyên môi trường INT và chỉ thu hồi các tài nguyên DEV không còn sử dụng.
+Lưu ý: Chỉ thực hiện xóa môi trường INT sau khi đã hoàn thành Demo, đánh giá Workshop và lưu đầy đủ minh chứng. Nếu Dashboard vẫn cần hoạt động để phục vụ chấm điểm, hãy giữ nguyên môi trường INT và chỉ dọn dẹp các tài nguyên DEV không còn sử dụng.
 
-### 5.12.2. Chuẩn bị trước khi thu hồi
+### 5.12.2. Chuẩn bị trước khi dọn dẹp
 
 Trước khi xóa tài nguyên, thực hiện các công việc sau:
 
@@ -51,13 +51,13 @@ aws cloudformation describe-stacks --region ap-southeast-1 --query "Stacks[*].[S
 
 Xác định chính xác các Stack thuộc bốn phân hệ AgriPulse trước khi tiến hành xóa.
 
-![Danh sách CloudFormation Stack đang hoạt động trước khi thu hồi](/images/5-Workshop/5.8-Cleanup/cloudformation-stacks-deleted.png "Danh sách CloudFormation Stack đang hoạt động trước khi thu hồi (Hình 5.62)")
+![Danh sách CloudFormation Stack đang hoạt động trước khi dọn dẹp](/images/5-Workshop/5.8-Cleanup/cloudformation-stacks-deleted.png "Danh sách CloudFormation Stack đang hoạt động trước khi dọn dẹp (Hình 5.62)")
 
-### 5.12.3. Thứ tự thu hồi tài nguyên
+### 5.12.3. Thứ tự dọn dẹp tài nguyên
 
 Thứ tự đề xuất được xác định theo nguyên tắc xóa các phân hệ sử dụng dữ liệu trước, sau đó mới xóa các phân hệ cung cấp và lưu trữ dữ liệu.
 
-<!-- TODO: Thêm sơ đồ thứ tự thu hồi tài nguyên đề xuất của hệ thống AgriPulse (Hình 5.63) tại đây -->
+<!-- TODO: Thêm sơ đồ thứ tự dọn dẹp tài nguyên đề xuất của hệ thống AgriPulse (Hình 5.63) tại đây -->
 
 | Thứ tự | Phân hệ | Mục đích |
 | --- | --- | --- |
@@ -65,19 +65,19 @@ Thứ tự đề xuất được xác định theo nguyên tắc xóa các phân
 | 2 | TV4 - Notification | Ngừng xử lý và gửi thông báo |
 | 3 | TV3 - Web & API | Ngừng cung cấp giao diện và API |
 | 4 | TV2 - Analytics | Ngừng phân tích và tạo kết quả |
-| 5 | TV1 - Data Collection | Thu hồi tài nguyên thu thập và lưu trữ |
+| 5 | TV1 - Data Collection | Dọn dẹp tài nguyên thu thập và lưu trữ |
 | 6 | Tài nguyên còn tồn tại | Kiểm tra và xử lý tài nguyên được giữ lại |
 
 Thứ tự này cần được kiểm tra lại dựa trên các tham chiếu thực tế giữa các CloudFormation Stack.
 
-### 5.12.4. Thực hiện thu hồi tài nguyên
+### 5.12.4. Thực hiện dọn dẹp tài nguyên
 
 #### Bước 1. Vô hiệu hóa các tác vụ định kỳ
 
 1. Truy cập AWS Management Console.
 2. Mở dịch vụ Amazon EventBridge.
 3. Chọn Scheduler -> Schedules.
-4. Xác định các lịch thuộc môi trường cần thu hồi.
+4. Xác định các lịch thuộc môi trường cần dọn dẹp.
 5. Thay đổi trạng thái các Schedule thành Disabled.
 
 Sau khi vô hiệu hóa, kiểm tra các Lambda đang xử lý và các hàng đợi SQS để bảo đảm không còn tác vụ nghiệp vụ cần hoàn thành.
@@ -104,7 +104,7 @@ CloudFormation không cho phép xóa một Export vẫn đang được Stack kh�
 
 #### Bước 3. Xóa các AWS SAM Stack
 
-Có thể sử dụng AWS SAM CLI để thu hồi từng phân hệ:
+Có thể sử dụng AWS SAM CLI để dọn dẹp từng phân hệ:
 
 ```powershell
 sam delete --stack-name YOUR_STACK_NAME --region ap-southeast-1
@@ -123,16 +123,16 @@ Sau mỗi lần xóa, kiểm tra kết quả trước khi tiếp tục với Sta
 
 Lệnh sam delete hỗ trợ xóa CloudFormation Stack và các thành phần đóng gói triển khai có liên quan. Cần kiểm tra kỹ các yêu cầu xác nhận để tránh ảnh hưởng đến tài nguyên dùng chung.
 
-#### Thu hồi bằng AWS Management Console
+#### Dọn dẹp bằng AWS Management Console
 
 Trong trường hợp không sử dụng SAM CLI:
 
 1. Truy cập AWS CloudFormation.
 2. Chọn Region ap-southeast-1.
-3. Chọn Stack cần thu hồi.
+3. Chọn Stack cần dọn dẹp.
 4. Kiểm tra tab Resources và Outputs.
 5. Chọn Delete.
-6. Xác nhận và chờ quá trình thu hồi hoàn tất.
+6. Xác nhận và chờ quá trình dọn dẹp hoàn tất.
 
 Các tài nguyên có chính sách giữ lại như DeletionPolicy: Retain có thể tiếp tục tồn tại sau khi Stack đã được xóa.
 
@@ -160,15 +160,15 @@ Sau khi xóa các Stack, cần kiểm tra những tài nguyên được giữ l�
 
 Amazon S3: Bucket chứa dữ liệu có thể không được xóa thành công. Cần sao lưu dữ liệu cần thiết và kiểm tra cả object versions nếu Bucket sử dụng Versioning.
 
-Amazon CloudFront: Nếu Distribution chưa được CloudFormation thu hồi thành công, cần vô hiệu hóa Distribution và chờ quá trình cập nhật hoàn tất trước khi thực hiện xóa.
+Amazon CloudFront: Nếu Distribution chưa được CloudFormation dọn dẹp thành công, cần vô hiệu hóa Distribution và chờ quá trình cập nhật hoàn tất trước khi thực hiện xóa.
 
 Amazon DynamoDB: Kiểm tra các bảng còn tồn tại do chính sách giữ lại hoặc tính năng bảo vệ chống xóa. Chỉ xóa bảng dữ liệu sau khi xác nhận không còn phân hệ sử dụng và dữ liệu cần thiết đã được sao lưu.
 
-Amazon CloudWatch: Kiểm tra các Log Group được tạo tự động trong quá trình Lambda hoạt động. Những nhật ký này có thể tiếp tục chiếm dung lượng lưu trữ sau khi Lambda được thu hồi.
+Amazon CloudWatch: Kiểm tra các Log Group được tạo tự động trong quá trình Lambda hoạt động. Những nhật ký này có thể tiếp tục chiếm dung lượng lưu trữ sau khi Lambda được dọn dẹp.
 
 Tài nguyên dùng chung: Không xóa SES Identity, IAM Role, S3 Bucket, AWS Budget hoặc các tài nguyên khác nếu chúng vẫn phục vụ những ứng dụng và môi trường đang hoạt động.
 
-### 5.12.6. Xác thực kết quả thu hồi
+### 5.12.6. Xác thực kết quả dọn dẹp
 
 Kiểm tra lại danh sách CloudFormation Stack:
 
@@ -200,24 +200,24 @@ Kiểm tra Amazon CloudFront:
 aws cloudfront list-distributions --query "DistributionList.Items[*].[Id,DomainName,Enabled]" --output table
 ```
 
-Đối chiếu kết quả với danh sách tài nguyên trước khi thu hồi. Những tài nguyên thuộc dự án khác hoặc được chủ động giữ lại không được xem là lỗi thu hồi.
+Đối chiếu kết quả với danh sách tài nguyên trước khi dọn dẹp. Những tài nguyên thuộc dự án khác hoặc được chủ động giữ lại không được xem là lỗi dọn dẹp.
 
-#### Danh sách kiểm tra thu hồi tài nguyên
+#### Danh sách kiểm tra dọn dẹp tài nguyên
 
 * [ ] Đã lưu mã nguồn và minh chứng Workshop
 * [ ] Đã sao lưu dữ liệu cần thiết
 * [ ] Đã xác nhận đúng AWS Account và môi trường
 * [ ] Đã vô hiệu hóa các Schedule không còn sử dụng
-* [ ] Đã thu hồi Notification Stack
-* [ ] Đã thu hồi Web & API Stack
-* [ ] Đã thu hồi Analytics Stack
-* [ ] Đã thu hồi Data Collection Stack
+* [ ] Đã dọn dẹp Notification Stack
+* [ ] Đã dọn dẹp Web & API Stack
+* [ ] Đã dọn dẹp Analytics Stack
+* [ ] Đã dọn dẹp Data Collection Stack
 * [ ] Đã kiểm tra các tài nguyên được giữ lại
 * [ ] Đã kiểm tra chi phí trên AWS Billing
 
-### 5.12.7. Kiểm soát chi phí sau khi thu hồi
+### 5.12.7. Kiểm soát chi phí sau khi dọn dẹp
 
-Sau khi hoàn thành quá trình thu hồi:
+Sau khi hoàn thành quá trình dọn dẹp:
 
 1. Truy cập AWS Billing and Cost Management.
 2. Mở Cost Explorer.
@@ -227,4 +227,4 @@ Sau khi hoàn thành quá trình thu hồi:
 
 Dữ liệu Billing có thể có độ trễ cập nhật. Do đó, không nên kết luận rằng toàn bộ chi phí đã được loại bỏ ngay sau khi xóa Stack.
 
-<!-- TODO: Thêm ảnh kết quả kiểm tra tài nguyên và chi phí sau khi thu hồi (Hình 5.65) tại đây -->
+<!-- TODO: Thêm ảnh kết quả kiểm tra tài nguyên và chi phí sau khi dọn dẹp (Hình 5.65) tại đây -->

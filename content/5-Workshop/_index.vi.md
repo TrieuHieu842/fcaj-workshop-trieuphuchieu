@@ -24,5 +24,5 @@ Workshop hướng dẫn thiết kế, triển khai, tích hợp, kiểm thử v�
 8. [5.8. Bảo mật và giám sát](5.8-security-monitoring/)
 9. [5.9. Kiểm thử và xác thực hệ thống](5.9-system-testing/)
 10. [5.10. Ước tính và tối ưu chi phí](5.10-cost-optimization/)
-11. [5.11. Trình diễn, kết quả và bài học kinh nghiệm](5.11-demo-outcomes/)
-12. [5.12. Thu hồi tài nguyên](5.12-resource-cleanup/)
+11. [5.11. Demo, kết quả và bài học kinh nghiệm](5.11-demo-outcomes/)
+12. [5.12. Dọn dẹp tài nguyên](5.12-resource-cleanup/)
